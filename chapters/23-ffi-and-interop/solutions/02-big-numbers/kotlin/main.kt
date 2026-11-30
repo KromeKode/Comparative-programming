@@ -16,7 +16,8 @@ val bigLib: SymbolLookup = SymbolLookup.libraryLookup(System.mapLibraryName("big
 fun function(name: String, descriptor: FunctionDescriptor): MethodHandle =
     linker.downcallHandle(bigLib.find(name).orElseThrow(), descriptor)
 
-val bigParse = function("big_parse", FunctionDescriptor.of(JAVA_INT, ADDRESS, JAVA_LONG, ADDRESS, ADDRESS))
+val bigParse =
+    function("big_parse", FunctionDescriptor.of(JAVA_INT, ADDRESS, JAVA_LONG, ADDRESS, ADDRESS))
 val bigFromU64 = function("big_from_u64", FunctionDescriptor.of(ADDRESS, JAVA_LONG))
 val bigAdd = function("big_add", FunctionDescriptor.of(ADDRESS, ADDRESS, ADDRESS))
 val bigMul = function("big_mul", FunctionDescriptor.of(ADDRESS, ADDRESS, ADDRESS))
@@ -36,7 +37,8 @@ fun MemorySegment.cString(): String {
     return String(all.asSlice(0, length).toArray(JAVA_BYTE), Charsets.UTF_8)
 }
 
-class ParseError(val offset: Long) : Exception((bigError.invoke(BIG_SYNTAX) as MemorySegment).cString())
+class ParseError(val offset: Long) :
+    Exception((bigError.invoke(BIG_SYNTAX) as MemorySegment).cString())
 
 // Owns a Big, which close gives back to C. A java.lang.ref.Cleaner could free it when
 // the BigNumber is garbage, but the collector may never run, so this frees it by hand,
@@ -63,17 +65,18 @@ class BigNumber(private val big: MemorySegment) : AutoCloseable {
     override fun close() = bigFree.invoke(big) as Unit
 
     companion object {
-        fun parse(text: ByteArray): BigNumber = Arena.ofConfined().use { arena ->
-            val copy = arena.allocate(text.size.toLong().coerceAtLeast(1))
-            MemorySegment.copy(text, 0, copy, JAVA_BYTE, 0, text.size)
-            val result = arena.allocate(ADDRESS)
-            val offset = arena.allocate(JAVA_LONG)
-            when (bigParse.invoke(copy, text.size.toLong(), result, offset) as Int) {
-                BIG_OK -> BigNumber(result.get(ADDRESS, 0))
-                BIG_SYNTAX -> throw ParseError(offset.get(JAVA_LONG, 0))
-                else -> throw OutOfMemoryError("bigsum")
+        fun parse(text: ByteArray): BigNumber =
+            Arena.ofConfined().use { arena ->
+                val copy = arena.allocate(text.size.toLong().coerceAtLeast(1))
+                MemorySegment.copy(text, 0, copy, JAVA_BYTE, 0, text.size)
+                val result = arena.allocate(ADDRESS)
+                val offset = arena.allocate(JAVA_LONG)
+                when (bigParse.invoke(copy, text.size.toLong(), result, offset) as Int) {
+                    BIG_OK -> BigNumber(result.get(ADDRESS, 0))
+                    BIG_SYNTAX -> throw ParseError(offset.get(JAVA_LONG, 0))
+                    else -> throw OutOfMemoryError("bigsum")
+                }
             }
-        }
     }
 }
 
@@ -87,19 +90,24 @@ fun main() {
         var start = 0
         var number = 0
         while (start < input.size) {
-            val end = (start until input.size).firstOrNull { input[it] == '\n'.code.toByte() } ?: input.size
+            val end =
+                (start until input.size).firstOrNull { input[it] == '\n'.code.toByte() }
+                    ?: input.size
             number++
             var line = input.copyOfRange(start, end)
             start = end + 1
             if (line.lastOrNull() == '\r'.code.toByte()) line = line.copyOf(line.size - 1)
             if (line.isEmpty()) continue
-            val value = try {
-                BigNumber.parse(line)
-            } catch (error: ParseError) {
-                System.err.println("bigsum: line $number, column ${error.offset + 1}: ${error.message}")
-                status = 1
-                continue
-            }
+            val value =
+                try {
+                    BigNumber.parse(line)
+                } catch (error: ParseError) {
+                    System.err.println(
+                        "bigsum: line $number, column ${error.offset + 1}: ${error.message}"
+                    )
+                    status = 1
+                    continue
+                }
             // Each operation makes a new Big, so the old ones are freed once the new are.
             value.use {
                 val newSum = sum + value

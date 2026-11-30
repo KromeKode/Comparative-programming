@@ -19,7 +19,12 @@ mod ffi {
     unsafe extern "C" {
         pub fn agenda_new() -> *mut Agenda;
         pub fn agenda_free(agenda: *mut Agenda);
-        pub fn agenda_at(agenda: *mut Agenda, at: u64, task: AgendaTask, context: *mut c_void) -> c_int;
+        pub fn agenda_at(
+            agenda: *mut Agenda,
+            at: u64,
+            task: AgendaTask,
+            context: *mut c_void,
+        ) -> c_int;
         pub fn agenda_run(agenda: *mut Agenda) -> u64;
     }
 }
@@ -58,19 +63,28 @@ thread_local! {
 }
 
 fn number(text: &str, max_digits: usize) -> Option<u64> {
-    let digits = !text.is_empty() && text.len() <= max_digits && text.bytes().all(|b| b.is_ascii_digit());
+    let digits =
+        !text.is_empty() && text.len() <= max_digits && text.bytes().all(|b| b.is_ascii_digit());
     if digits { text.parse().ok() } else { None }
 }
 
 // "NAME START EVERY TIMES", with one space between each.
 fn parse(line: &str) -> Option<Job> {
     let fields: Vec<&str> = line.split(' ').collect();
-    let [name, start, every, times] = fields[..] else { return None };
+    let [name, start, every, times] = fields[..] else {
+        return None;
+    };
     let (start, every, times) = (number(start, 9)?, number(every, 9)?, number(times, 4)?);
     if name.is_empty() || times == 0 {
         return None;
     }
-    Some(Job { name: name.to_string(), start, every, times, done: 0 })
+    Some(Job {
+        name: name.to_string(),
+        start,
+        every,
+        times,
+        done: 0,
+    })
 }
 
 fn main() -> ExitCode {
@@ -87,7 +101,10 @@ fn main() -> ExitCode {
         match parse(line) {
             Some(job) => jobs.push(job),
             None => {
-                eprintln!("ticker: line {}: expected NAME START EVERY TIMES", number + 1);
+                eprintln!(
+                    "ticker: line {}: expected NAME START EVERY TIMES",
+                    number + 1
+                );
                 status = ExitCode::FAILURE;
             }
         }

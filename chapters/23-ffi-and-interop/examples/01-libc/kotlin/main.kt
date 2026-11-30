@@ -28,23 +28,28 @@ val libc = linker.defaultLookup()
 
 // A downcall handle calls a C function. Its FunctionDescriptor gives the C types, as
 // layouts: JAVA_LONG for a 64-bit long, JAVA_INT for an int, and ADDRESS for a pointer.
-fun function(name: String, descriptor: FunctionDescriptor, vararg options: Linker.Option): MethodHandle =
-    linker.downcallHandle(libc.find(name).orElseThrow(), descriptor, *options)
+fun function(
+    name: String,
+    descriptor: FunctionDescriptor,
+    vararg options: Linker.Option,
+): MethodHandle = linker.downcallHandle(libc.find(name).orElseThrow(), descriptor, *options)
 
 // The JVM runs C code of its own between calls, which sets errno, so it can copy errno
 // just after a call into memory that the caller passes as an extra first argument.
 val captureErrno: Linker.Option = Linker.Option.captureCallState("errno")
 val callState = Linker.Option.captureStateLayout()
 val errnoOffset = callState.byteOffset(MemoryLayout.PathElement.groupElement("errno"))
-val strtol = function("strtol", FunctionDescriptor.of(JAVA_LONG, ADDRESS, ADDRESS, JAVA_INT), captureErrno)
+val strtol =
+    function("strtol", FunctionDescriptor.of(JAVA_LONG, ADDRESS, ADDRESS, JAVA_INT), captureErrno)
 val qsort = function("qsort", FunctionDescriptor.ofVoid(ADDRESS, JAVA_LONG, JAVA_LONG, ADDRESS))
 
 // It can't set errno to 0 before a call, though, which strtol needs, so that's done
 // through the address of errno, from the C library's function for it.
-val errnoLocation = function(
-    if (System.getProperty("os.name") == "Mac OS X") "__error" else "__errno_location",
-    FunctionDescriptor.of(ADDRESS.withTargetLayout(JAVA_INT)),
-)
+val errnoLocation =
+    function(
+        if (System.getProperty("os.name") == "Mac OS X") "__error" else "__errno_location",
+        FunctionDescriptor.of(ADDRESS.withTargetLayout(JAVA_INT)),
+    )
 const val ERANGE = 34 // the same on Linux and macOS
 
 // A C function pointer that calls compare, an upcall stub, is made from a MethodHandle,
@@ -56,12 +61,19 @@ object Callbacks {
         a.get(JAVA_LONG, 0).compareTo(b.get(JAVA_LONG, 0))
 
     val pointerToLong = ADDRESS.withTargetLayout(JAVA_LONG)
-    val compareDescriptor: FunctionDescriptor = FunctionDescriptor.of(JAVA_INT, pointerToLong, pointerToLong)
-    val compareHandle: MethodHandle = MethodHandles.lookup().findStatic(
-        Callbacks::class.java,
-        "compare",
-        MethodType.methodType(Int::class.java, MemorySegment::class.java, MemorySegment::class.java),
-    )
+    val compareDescriptor: FunctionDescriptor =
+        FunctionDescriptor.of(JAVA_INT, pointerToLong, pointerToLong)
+    val compareHandle: MethodHandle =
+        MethodHandles.lookup()
+            .findStatic(
+                Callbacks::class.java,
+                "compare",
+                MethodType.methodType(
+                    Int::class.java,
+                    MemorySegment::class.java,
+                    MemorySegment::class.java,
+                ),
+            )
 }
 
 class ParseError(message: String) : Exception(message)

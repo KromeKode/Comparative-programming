@@ -72,7 +72,10 @@ def main() -> int:
             continue
         match = LINE.fullmatch(line)
         if match is None or int(match[4]) == 0:
-            print(f"ticker: line {number}: expected NAME START EVERY TIMES", file=sys.stderr)
+            print(
+                f"ticker: line {number}: expected NAME START EVERY TIMES",
+                file=sys.stderr,
+            )
             status = 1
             continue
         jobs.append(Job(match[1], int(match[2]), int(match[3]), int(match[4])))

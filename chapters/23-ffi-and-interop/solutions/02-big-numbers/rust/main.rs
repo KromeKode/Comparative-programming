@@ -52,7 +52,8 @@ impl Number {
         let mut big = std::ptr::null_mut();
         let mut offset = 0;
         // SAFETY: text is text.len() bytes, and big and offset are valid to write.
-        let code = unsafe { ffi::big_parse(text.as_ptr().cast(), text.len(), &mut big, &mut offset) };
+        let code =
+            unsafe { ffi::big_parse(text.as_ptr().cast(), text.len(), &mut big, &mut offset) };
         match code {
             ffi::BIG_OK => Ok(Number::own(big)),
             ffi::BIG_SYNTAX => Err(offset),
@@ -120,7 +121,11 @@ fn main() -> ExitCode {
                 }
                 Err(offset) => {
                     let message = error_message(ffi::BIG_SYNTAX);
-                    eprintln!("bigsum: line {}, column {}: {message}", number + 1, offset + 1);
+                    eprintln!(
+                        "bigsum: line {}, column {}: {message}",
+                        number + 1,
+                        offset + 1
+                    );
                     status = ExitCode::FAILURE;
                 }
             }

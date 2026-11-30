@@ -75,12 +75,20 @@ impl WordCount {
         let mut offset = 0;
         // SAFETY: the pointer and length describe text, which C only reads.
         let code = unsafe {
-            ffi::tally_add(self.tally.as_ptr(), text.as_ptr().cast(), text.len(), &mut offset)
+            ffi::tally_add(
+                self.tally.as_ptr(),
+                text.as_ptr().cast(),
+                text.len(),
+                &mut offset,
+            )
         };
         match code {
             ffi::TALLY_OK => Ok(()),
             ffi::TALLY_NO_MEMORY => panic!("tally: out of memory"),
-            _ => Err(TallyError { message: error_message(code), offset }),
+            _ => Err(TallyError {
+                message: error_message(code),
+                offset,
+            }),
         }
     }
 
@@ -108,7 +116,8 @@ impl WordCount {
             .map(|entry: &ffi::TallyEntry| {
                 // SAFETY: word points at length bytes of UTF-8, which tally checked.
                 let word = unsafe {
-                    let bytes = std::slice::from_raw_parts(entry.word.cast(), entry.length as usize);
+                    let bytes =
+                        std::slice::from_raw_parts(entry.word.cast(), entry.length as usize);
                     std::str::from_utf8_unchecked(bytes)
                 };
                 (word, entry.count)
@@ -137,12 +146,23 @@ fn main() -> ExitCode {
     for (number, line) in io::stdin().lock().split(b'\n').enumerate() {
         let line = line.expect("tally: can't read stdin");
         if let Err(error) = words.add(&line) {
-            eprintln!("tally: line {}, byte {}: {}", number + 1, error.offset + 1, error.message);
+            eprintln!(
+                "tally: line {}, byte {}: {}",
+                number + 1,
+                error.offset + 1,
+                error.message
+            );
             status = ExitCode::FAILURE;
         }
     }
     let mut out = io::stdout().lock();
-    writeln!(out, "words: {}, different: {}", words.total(), words.distinct()).unwrap();
+    writeln!(
+        out,
+        "words: {}, different: {}",
+        words.total(),
+        words.distinct()
+    )
+    .unwrap();
     for (word, count) in words.top(10) {
         writeln!(out, "{count} {word}").unwrap();
     }

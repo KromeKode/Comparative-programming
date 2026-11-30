@@ -67,7 +67,10 @@ unsafe extern "C" fn lookup(
     // SAFETY: context is the &mut Context that render passed, which outlives the call,
     // and name points at name_length bytes.
     let (context, name) = unsafe {
-        (&mut *context.cast::<Context>(), std::slice::from_raw_parts(name.cast(), name_length))
+        (
+            &mut *context.cast::<Context>(),
+            std::slice::from_raw_parts(name.cast(), name_length),
+        )
     };
     match context.values.get(name) {
         Some(value) => {
@@ -83,12 +86,23 @@ unsafe extern "C" fn lookup(
 }
 
 enum RenderError {
-    Lookup { line: u32, column: u32, name: Vec<u8> },
-    Other { line: u32, column: u32, message: &'static str },
+    Lookup {
+        line: u32,
+        column: u32,
+        name: Vec<u8>,
+    },
+    Other {
+        line: u32,
+        column: u32,
+        message: &'static str,
+    },
 }
 
 fn render(text: &[u8], values: &HashMap<&[u8], &[u8]>) -> Result<Vec<u8>, RenderError> {
-    let mut context = Context { values, missing: Vec::new() };
+    let mut context = Context {
+        values,
+        missing: Vec::new(),
+    };
     let mut length = 0;
     let mut error = ffi::TemplateError::default();
     // SAFETY: text is text.len() bytes, context lives until after the call, and lookup
@@ -106,11 +120,19 @@ fn render(text: &[u8], values: &HashMap<&[u8], &[u8]>) -> Result<Vec<u8>, Render
     if result.is_null() {
         let (line, column) = (error.line, error.column);
         return Err(if error.code == ffi::TEMPLATE_LOOKUP_FAILED {
-            RenderError::Lookup { line, column, name: context.missing }
+            RenderError::Lookup {
+                line,
+                column,
+                name: context.missing,
+            }
         } else {
             // SAFETY: template_error returns a static C string.
             let message = unsafe { CStr::from_ptr(ffi::template_error(error.code)) };
-            RenderError::Other { line, column, message: message.to_str().unwrap_or("error") }
+            RenderError::Other {
+                line,
+                column,
+                message: message.to_str().unwrap_or("error"),
+            }
         });
     }
     // Copied into a Vec, whose memory is Rust's, and the C string given back to C: Rust's
@@ -125,13 +147,18 @@ fn render(text: &[u8], values: &HashMap<&[u8], &[u8]>) -> Result<Vec<u8>, Render
 
 fn main() -> ExitCode {
     let mut input = Vec::new();
-    io::stdin().read_to_end(&mut input).expect("render: can't read stdin");
+    io::stdin()
+        .read_to_end(&mut input)
+        .expect("render: can't read stdin");
     let mut values: HashMap<&[u8], &[u8]> = HashMap::new();
     let mut at = 0;
     let mut lines = 0; // the number of lines before the template
     let mut ok = true;
     while at < input.len() {
-        let end = input[at..].iter().position(|&b| b == b'\n').map_or(input.len(), |i| at + i);
+        let end = input[at..]
+            .iter()
+            .position(|&b| b == b'\n')
+            .map_or(input.len(), |i| at + i);
         let mut line = &input[at..end];
         at = (end + 1).min(input.len());
         lines += 1;
@@ -155,15 +182,24 @@ fn main() -> ExitCode {
     }
     match render(&input[at..], &values) {
         Ok(result) => {
-            io::stdout().write_all(&result).expect("render: can't write stdout");
+            io::stdout()
+                .write_all(&result)
+                .expect("render: can't write stdout");
             ExitCode::SUCCESS
         }
         Err(RenderError::Lookup { line, column, name }) => {
             let name = String::from_utf8_lossy(&name);
-            eprintln!("render: line {}, column {column}: no value for \"{name}\"", lines + line);
+            eprintln!(
+                "render: line {}, column {column}: no value for \"{name}\"",
+                lines + line
+            );
             ExitCode::FAILURE
         }
-        Err(RenderError::Other { line, column, message }) => {
+        Err(RenderError::Other {
+            line,
+            column,
+            message,
+        }) => {
             eprintln!("render: line {}, column {column}: {message}", lines + line);
             ExitCode::FAILURE
         }

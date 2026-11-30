@@ -60,7 +60,14 @@ fn format_time(seconds: i64, format: &[u8]) -> Result<Vec<u8>, Problem> {
     let mut buffer = vec![0u8; 64];
     loop {
         // SAFETY: buffer has buffer.len() bytes, and marked is a C string.
-        let n = unsafe { strftime(buffer.as_mut_ptr().cast(), buffer.len(), marked.as_ptr(), &tm) };
+        let n = unsafe {
+            strftime(
+                buffer.as_mut_ptr().cast(),
+                buffer.len(),
+                marked.as_ptr(),
+                &tm,
+            )
+        };
         if n > 0 {
             buffer.truncate(n);
             buffer.remove(0);
@@ -81,7 +88,9 @@ fn main() -> ExitCode {
         if line.is_empty() {
             continue;
         }
-        let result = parse(&line).ok_or(Problem::NotALine).and_then(|(s, f)| format_time(s, f));
+        let result = parse(&line)
+            .ok_or(Problem::NotALine)
+            .and_then(|(s, f)| format_time(s, f));
         match result {
             Ok(text) => {
                 out.write_all(&text).unwrap();

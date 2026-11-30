@@ -3,27 +3,36 @@
 // its value, by the C library template, which calls back into this program for each
 // one. A mistake gets a message on stderr, with its line and column, and the exit
 // status is then 1.
-import { readFileSync } from 'node:fs';
-import koffi from 'koffi';
+import { readFileSync } from "node:fs";
+import koffi from "koffi";
 
-const lib = koffi.load(process.platform === 'darwin' ? 'libtemplate.dylib' : 'libtemplate.so');
+const lib = koffi.load(
+  process.platform === "darwin" ? "libtemplate.dylib" : "libtemplate.so",
+);
 
-koffi.opaque('TemplateOutput');
-koffi.struct('TemplateError', { code: 'int', line: 'uint32_t', column: 'uint32_t' });
+koffi.opaque("TemplateOutput");
+koffi.struct("TemplateError", {
+  code: "int",
+  line: "uint32_t",
+  column: "uint32_t",
+});
 // The callback's type. The name is a pointer to bytes with no '\0' after them, so it's
 // a void *, which the callback decodes with its length; a const char * would read on to
 // the next '\0'.
 const TemplateLookup = koffi.proto(
-  'int TemplateLookup(void *context, const void *name, size_t name_length, TemplateOutput *out)');
+  "int TemplateLookup(void *context, const void *name, size_t name_length, TemplateOutput *out)",
+);
 const templateWrite = lib.func(
-  'void template_write(TemplateOutput *out, const char *text, size_t length)');
+  "void template_write(TemplateOutput *out, const char *text, size_t length)",
+);
 // The result is a void *, not a char *, which Koffi would copy into a string, losing the
 // pointer that template_free needs.
 const templateRender = lib.func(
-  'void *template_render(const char *text, size_t length, TemplateLookup *lookup, ' +
-  'void *context, _Out_ size_t *result_length, _Out_ TemplateError *error)');
-const templateFree = lib.func('void template_free(void *result)');
-const templateError = lib.func('const char *template_error(int code)');
+  "void *template_render(const char *text, size_t length, TemplateLookup *lookup, " +
+    "void *context, _Out_ size_t *result_length, _Out_ TemplateError *error)",
+);
+const templateFree = lib.func("void template_free(void *result)");
+const templateError = lib.func("const char *template_error(int code)");
 
 const TEMPLATE_LOOKUP_FAILED = 3;
 
@@ -36,12 +45,14 @@ class RenderError extends Error {
 }
 
 function render(text, values) {
-  let missing = '';
+  let missing = "";
   // A closure: it reads values, and sets missing, so it needs no context pointer, and
   // the context is null. An exception mustn't go back through C, so a callback that can
   // fail catches its own, and returns 1. This one can't fail.
   const lookup = (_context, name, length, out) => {
-    const key = Buffer.from(koffi.view(name, Number(length))).toString('latin1');
+    const key = Buffer.from(koffi.view(name, Number(length))).toString(
+      "latin1",
+    );
     const value = values.get(key);
     if (value === undefined) {
       missing = key;
@@ -56,8 +67,10 @@ function render(text, values) {
   const result = templateRender(text, text.length, lookup, null, length, error);
   if (result === null) {
     const { code, line, column } = error[0];
-    const message = code === TEMPLATE_LOOKUP_FAILED
-      ? `no value for "${missing}"` : templateError(code);
+    const message =
+      code === TEMPLATE_LOOKUP_FAILED
+        ? `no value for "${missing}"`
+        : templateError(code);
     throw new RenderError(line, column, message);
   }
   try {
@@ -74,7 +87,9 @@ function render(text, values) {
 // bytes can be a key.
 const input = readFileSync(0);
 const values = new Map();
-let at = 0, lines = 0, status = 0; // lines: the number of lines before the template
+let at = 0,
+  lines = 0,
+  status = 0; // lines: the number of lines before the template
 while (at < input.length) {
   let end = input.indexOf(0x0a, at);
   if (end === -1) end = input.length;
@@ -89,7 +104,10 @@ while (at < input.length) {
     status = 1;
     continue;
   }
-  values.set(line.subarray(0, equals).toString('latin1'), line.subarray(equals + 1));
+  values.set(
+    line.subarray(0, equals).toString("latin1"),
+    line.subarray(equals + 1),
+  );
 }
 if (status === 0) {
   try {
@@ -97,7 +115,8 @@ if (status === 0) {
   } catch (error) {
     if (!(error instanceof RenderError)) throw error;
     process.stderr.write(
-      `render: line ${lines + error.line}, column ${error.column}: ${error.message}\n`);
+      `render: line ${lines + error.line}, column ${error.column}: ${error.message}\n`,
+    );
     status = 1;
   }
 }

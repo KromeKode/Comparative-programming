@@ -109,7 +109,10 @@ def main() -> int:
             try:
                 words.add(line)
             except TallyError as error:
-                print(f"tally: line {number}, byte {error.offset + 1}: {error}", file=sys.stderr)
+                print(
+                    f"tally: line {number}, byte {error.offset + 1}: {error}",
+                    file=sys.stderr,
+                )
                 status = 1
         print(f"words: {words.total()}, different: {words.distinct()}")
         for word, count in words.top(10):

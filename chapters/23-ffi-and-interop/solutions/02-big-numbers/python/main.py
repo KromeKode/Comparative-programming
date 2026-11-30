@@ -102,7 +102,10 @@ def main() -> int:
             except ValueError as error:
                 message = lib.big_error(BIG_SYNTAX).decode()
                 column = error.args[0] + 1
-                print(f"bigsum: line {number}, column {column}: {message}", file=sys.stderr)
+                print(
+                    f"bigsum: line {number}, column {column}: {message}",
+                    file=sys.stderr,
+                )
                 status = 1
                 continue
             # Each operation makes a new Big, so the old ones are freed once the new are.

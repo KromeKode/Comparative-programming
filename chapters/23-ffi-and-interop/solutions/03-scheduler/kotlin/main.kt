@@ -12,14 +12,16 @@ import java.lang.invoke.MethodType
 import kotlin.system.exitProcess
 
 val linker: Linker = Linker.nativeLinker()
-val agendaLib: SymbolLookup = SymbolLookup.libraryLookup(System.mapLibraryName("agenda"), Arena.global())
+val agendaLib: SymbolLookup =
+    SymbolLookup.libraryLookup(System.mapLibraryName("agenda"), Arena.global())
 
 fun function(name: String, descriptor: FunctionDescriptor): MethodHandle =
     linker.downcallHandle(agendaLib.find(name).orElseThrow(), descriptor)
 
 val agendaNew = function("agenda_new", FunctionDescriptor.of(ADDRESS))
 val agendaFree = function("agenda_free", FunctionDescriptor.ofVoid(ADDRESS))
-val agendaAt = function("agenda_at", FunctionDescriptor.of(JAVA_INT, ADDRESS, JAVA_LONG, ADDRESS, ADDRESS))
+val agendaAt =
+    function("agenda_at", FunctionDescriptor.of(JAVA_INT, ADDRESS, JAVA_LONG, ADDRESS, ADDRESS))
 val agendaRun = function("agenda_run", FunctionDescriptor.of(JAVA_LONG, ADDRESS))
 
 const val AGENDA_OK = 0
@@ -34,26 +36,32 @@ class Job(val name: String, val start: Long, val every: Long, val times: Long) {
 class Ticker(private val jobs: List<Job>, arena: Arena) {
     val output = StringBuilder()
 
-    private val task: MemorySegment = linker.upcallStub(
-        MethodHandles.lookup().findVirtual(
-            Ticker::class.java,
-            "tick",
-            MethodType.methodType(
-                Void.TYPE,
-                MemorySegment::class.java,
-                Long::class.java,
-                MemorySegment::class.java,
-            ),
-        ).bindTo(this),
-        FunctionDescriptor.ofVoid(ADDRESS, JAVA_LONG, ADDRESS),
-        arena,
-    )
+    private val task: MemorySegment =
+        linker.upcallStub(
+            MethodHandles.lookup()
+                .findVirtual(
+                    Ticker::class.java,
+                    "tick",
+                    MethodType.methodType(
+                        Void.TYPE,
+                        MemorySegment::class.java,
+                        Long::class.java,
+                        MemorySegment::class.java,
+                    ),
+                )
+                .bindTo(this),
+            FunctionDescriptor.ofVoid(ADDRESS, JAVA_LONG, ADDRESS),
+            arena,
+        )
 
     fun tick(agenda: MemorySegment, now: Long, context: MemorySegment) {
         val job = jobs[context.address().toInt()]
         job.done++
         output.append("$now ${job.name} ${job.done}/${job.times}\n")
-        if (job.done < job.times && agendaAt.invoke(agenda, now + job.every, task, context) as Int != AGENDA_OK) {
+        if (
+            job.done < job.times &&
+                agendaAt.invoke(agenda, now + job.every, task, context) as Int != AGENDA_OK
+        ) {
             // An exception can't go back through C, and the JVM ends the program if one
             // tries, so this ends it with a message.
             System.err.println("ticker: out of memory")
@@ -66,7 +74,9 @@ class Ticker(private val jobs: List<Job>, arena: Arena) {
         if (agenda == MemorySegment.NULL) throw OutOfMemoryError("ticker")
         try {
             jobs.forEachIndexed { i, job ->
-                val code = agendaAt.invoke(agenda, job.start, task, MemorySegment.ofAddress(i.toLong())) as Int
+                val code =
+                    agendaAt.invoke(agenda, job.start, task, MemorySegment.ofAddress(i.toLong()))
+                        as Int
                 if (code != AGENDA_OK) throw OutOfMemoryError("ticker")
             }
             return agendaRun.invoke(agenda) as Long

@@ -19,26 +19,33 @@ import java.lang.invoke.MethodType
 import kotlin.system.exitProcess
 
 val linker: Linker = Linker.nativeLinker()
-val templateLib: SymbolLookup = SymbolLookup.libraryLookup(System.mapLibraryName("template"), Arena.global())
+val templateLib: SymbolLookup =
+    SymbolLookup.libraryLookup(System.mapLibraryName("template"), Arena.global())
 
 fun function(name: String, descriptor: FunctionDescriptor): MethodHandle =
     linker.downcallHandle(templateLib.find(name).orElseThrow(), descriptor)
 
-val TEMPLATE_ERROR = MemoryLayout.structLayout(
-    JAVA_INT.withName("code"),
-    JAVA_INT.withName("line"),
-    JAVA_INT.withName("column"),
-)
-fun offsetOf(field: String) = TEMPLATE_ERROR.byteOffset(MemoryLayout.PathElement.groupElement(field))
+val TEMPLATE_ERROR =
+    MemoryLayout.structLayout(
+        JAVA_INT.withName("code"),
+        JAVA_INT.withName("line"),
+        JAVA_INT.withName("column"),
+    )
+
+fun offsetOf(field: String) =
+    TEMPLATE_ERROR.byteOffset(MemoryLayout.PathElement.groupElement(field))
 
 // The callback's C type: it takes a context, a name and its length, and the output.
-val LOOKUP: FunctionDescriptor = FunctionDescriptor.of(JAVA_INT, ADDRESS, ADDRESS, JAVA_LONG, ADDRESS)
+val LOOKUP: FunctionDescriptor =
+    FunctionDescriptor.of(JAVA_INT, ADDRESS, ADDRESS, JAVA_LONG, ADDRESS)
 
-val templateWrite = function("template_write", FunctionDescriptor.ofVoid(ADDRESS, ADDRESS, JAVA_LONG))
-val templateRender = function(
-    "template_render",
-    FunctionDescriptor.of(ADDRESS, ADDRESS, JAVA_LONG, ADDRESS, ADDRESS, ADDRESS, ADDRESS),
-)
+val templateWrite =
+    function("template_write", FunctionDescriptor.ofVoid(ADDRESS, ADDRESS, JAVA_LONG))
+val templateRender =
+    function(
+        "template_render",
+        FunctionDescriptor.of(ADDRESS, ADDRESS, JAVA_LONG, ADDRESS, ADDRESS, ADDRESS, ADDRESS),
+    )
 val templateFree = function("template_free", FunctionDescriptor.ofVoid(ADDRESS))
 val templateError = function("template_error", FunctionDescriptor.of(ADDRESS, JAVA_INT))
 
@@ -79,32 +86,46 @@ class Renderer(private val values: Map<String, ByteArray>, private val arena: Ar
     }
 
     fun render(text: ByteArray): ByteArray {
-        val handle = MethodHandles.lookup().findVirtual(
-            Renderer::class.java,
-            "lookup",
-            MethodType.methodType(
-                Int::class.java,
-                MemorySegment::class.java,
-                MemorySegment::class.java,
-                Long::class.java,
-                MemorySegment::class.java,
-            ),
-        ).bindTo(this)
+        val handle =
+            MethodHandles.lookup()
+                .findVirtual(
+                    Renderer::class.java,
+                    "lookup",
+                    MethodType.methodType(
+                        Int::class.java,
+                        MemorySegment::class.java,
+                        MemorySegment::class.java,
+                        Long::class.java,
+                        MemorySegment::class.java,
+                    ),
+                )
+                .bindTo(this)
         // The stub lives as long as the arena, which outlives the call.
         val callback = linker.upcallStub(handle, LOOKUP, arena)
         val length = arena.allocate(JAVA_LONG)
         val error = arena.allocate(TEMPLATE_ERROR)
-        val result = templateRender.invoke(
-            arena.copyOf(text), text.size.toLong(), callback, MemorySegment.NULL, length, error,
-        ) as MemorySegment
+        val result =
+            templateRender.invoke(
+                arena.copyOf(text),
+                text.size.toLong(),
+                callback,
+                MemorySegment.NULL,
+                length,
+                error,
+            ) as MemorySegment
         if (result == MemorySegment.NULL) {
             val code = error.get(JAVA_INT, offsetOf("code"))
-            val message = if (code == TEMPLATE_LOOKUP_FAILED) {
-                "no value for \"$missing\""
-            } else {
-                (templateError.invoke(code) as MemorySegment).cString()
-            }
-            throw RenderError(error.get(JAVA_INT, offsetOf("line")), error.get(JAVA_INT, offsetOf("column")), message)
+            val message =
+                if (code == TEMPLATE_LOOKUP_FAILED) {
+                    "no value for \"$missing\""
+                } else {
+                    (templateError.invoke(code) as MemorySegment).cString()
+                }
+            throw RenderError(
+                error.get(JAVA_INT, offsetOf("line")),
+                error.get(JAVA_INT, offsetOf("column")),
+                message,
+            )
         }
         try {
             // toArray copies C's memory into a Java array, before it's freed.
@@ -124,7 +145,8 @@ fun main() {
     var lines = 0 // the number of lines before the template
     var status = 0
     while (at < input.size) {
-        val end = (at until input.size).firstOrNull { input[it] == '\n'.code.toByte() } ?: input.size
+        val end =
+            (at until input.size).firstOrNull { input[it] == '\n'.code.toByte() } ?: input.size
         var line = input.copyOfRange(at, end)
         at = minOf(end + 1, input.size)
         lines++
@@ -136,7 +158,8 @@ fun main() {
             status = 1
             continue
         }
-        values[String(line, 0, equals, Charsets.ISO_8859_1)] = line.copyOfRange(equals + 1, line.size)
+        values[String(line, 0, equals, Charsets.ISO_8859_1)] =
+            line.copyOfRange(equals + 1, line.size)
     }
     if (status == 0) {
         Arena.ofConfined().use { arena ->
@@ -144,7 +167,9 @@ fun main() {
                 System.out.write(Renderer(values, arena).render(input.copyOfRange(at, input.size)))
                 System.out.flush()
             } catch (error: RenderError) {
-                System.err.println("render: line ${lines + error.line}, column ${error.column}: ${error.message}")
+                System.err.println(
+                    "render: line ${lines + error.line}, column ${error.column}: ${error.message}"
+                )
                 status = 1
             }
         }

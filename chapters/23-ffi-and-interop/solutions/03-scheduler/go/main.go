@@ -30,6 +30,9 @@ type job struct {
 
 var out = bufio.NewWriter(os.Stdout)
 
+// tick, as a C function pointer.
+var task = (C.AgendaTask)(C.tick)
+
 // The task, for every job. C can't hold a pointer to Go memory once a call has returned,
 // as the agenda does, so each job is known to C by a cgo.Handle, a number that stands
 // for it. The context points at the handle, which is in C's memory, from malloc, since
@@ -40,7 +43,10 @@ func tick(agenda *C.Agenda, now C.uint64_t, context unsafe.Pointer) {
 	j := (*(*cgo.Handle)(context)).Value().(*job)
 	j.done++
 	fmt.Fprintf(out, "%d %s %d/%d\n", uint64(now), j.name, j.done, j.times)
-	if j.done < j.times && C.agenda_at(agenda, now+C.uint64_t(j.every), (C.AgendaTask)(C.tick), context) != C.AGENDA_OK {
+	if j.done == j.times {
+		return
+	}
+	if C.agenda_at(agenda, now+C.uint64_t(j.every), task, context) != C.AGENDA_OK {
 		panic("ticker: out of memory")
 	}
 }
@@ -98,7 +104,7 @@ func main() {
 	for i, j := range jobs {
 		j.handle = cgo.NewHandle(j)
 		handles[i] = j.handle
-		if C.agenda_at(agenda, C.uint64_t(j.start), (C.AgendaTask)(C.tick), unsafe.Pointer(&handles[i])) != C.AGENDA_OK {
+		if C.agenda_at(agenda, C.uint64_t(j.start), task, unsafe.Pointer(&handles[i])) != C.AGENDA_OK {
 			panic("ticker: out of memory")
 		}
 	}

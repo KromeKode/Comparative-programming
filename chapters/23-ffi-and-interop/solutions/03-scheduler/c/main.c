@@ -56,7 +56,8 @@ static bool parse(const char *line, Job *job, uint64_t *start) {
         lengths[i] = length;
         p += length + 1;
     }
-    if (!number(fields[1], lengths[1], 9, start) || !number(fields[2], lengths[2], 9, &job->every) ||
+    if (!number(fields[1], lengths[1], 9, start) ||
+        !number(fields[2], lengths[2], 9, &job->every) ||
         !number(fields[3], lengths[3], 4, &job->times) || job->times == 0) {
         return false;
     }

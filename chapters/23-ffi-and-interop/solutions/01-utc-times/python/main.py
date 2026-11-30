@@ -30,7 +30,12 @@ gmtime_r = libc.gmtime_r
 gmtime_r.argtypes = [ctypes.POINTER(time_t), ctypes.POINTER(Tm)]
 gmtime_r.restype = ctypes.POINTER(Tm)
 strftime = libc.strftime
-strftime.argtypes = [ctypes.c_char_p, ctypes.c_size_t, ctypes.c_char_p, ctypes.POINTER(Tm)]
+strftime.argtypes = [
+    ctypes.c_char_p,
+    ctypes.c_size_t,
+    ctypes.c_char_p,
+    ctypes.POINTER(Tm),
+]
 strftime.restype = ctypes.c_size_t
 
 # An optional '-' and ASCII digits, a space, and the format. int() alone would take

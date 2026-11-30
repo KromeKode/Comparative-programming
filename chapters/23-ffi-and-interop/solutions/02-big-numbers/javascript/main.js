@@ -1,23 +1,27 @@
-import { readFileSync } from 'node:fs';
-import koffi from 'koffi';
+import { readFileSync } from "node:fs";
+import koffi from "koffi";
 
-const lib = koffi.load(process.platform === 'darwin' ? 'libbig.dylib' : 'libbig.so');
+const lib = koffi.load(
+  process.platform === "darwin" ? "libbig.dylib" : "libbig.so",
+);
 
-koffi.opaque('Big');
+koffi.opaque("Big");
 const bigParse = lib.func(
-  'int big_parse(const char *text, size_t length, _Out_ Big **result, _Out_ size_t *error_offset)');
-const bigFromU64 = lib.func('Big *big_from_u64(uint64_t value)');
-const bigAdd = lib.func('Big *big_add(const Big *a, const Big *b)');
-const bigMul = lib.func('Big *big_mul(const Big *a, const Big *b)');
+  "int big_parse(const char *text, size_t length, _Out_ Big **result, _Out_ size_t *error_offset)",
+);
+const bigFromU64 = lib.func("Big *big_from_u64(uint64_t value)");
+const bigAdd = lib.func("Big *big_add(const Big *a, const Big *b)");
+const bigMul = lib.func("Big *big_mul(const Big *a, const Big *b)");
 // void *, not char *, which Koffi would copy into a string, losing the pointer that
 // big_free_string needs.
-const bigToString = lib.func('void *big_to_string(const Big *big)');
-const bigFreeString = lib.func('void big_free_string(void *text)');
-const bigFree = lib.func('void big_free(Big *big)');
-const bigLive = lib.func('size_t big_live(void)');
-const bigError = lib.func('const char *big_error(int code)');
+const bigToString = lib.func("void *big_to_string(const Big *big)");
+const bigFreeString = lib.func("void big_free_string(void *text)");
+const bigFree = lib.func("void big_free(Big *big)");
+const bigLive = lib.func("size_t big_live(void)");
+const bigError = lib.func("const char *big_error(int code)");
 
-const BIG_OK = 0, BIG_SYNTAX = 1;
+const BIG_OK = 0,
+  BIG_SYNTAX = 1;
 
 class ParseError extends Error {
   constructor(offset) {
@@ -32,7 +36,7 @@ class BigNumber {
   #big;
 
   constructor(big) {
-    if (big === null) throw new Error('bigsum: out of memory');
+    if (big === null) throw new Error("bigsum: out of memory");
     this.#big = big;
   }
 
@@ -41,16 +45,20 @@ class BigNumber {
     const offset = [0];
     const code = bigParse(text, text.length, big, offset);
     if (code === BIG_SYNTAX) throw new ParseError(Number(offset[0]));
-    if (code !== BIG_OK) throw new Error('bigsum: out of memory');
+    if (code !== BIG_OK) throw new Error("bigsum: out of memory");
     return new BigNumber(big[0]);
   }
 
-  add(other) { return new BigNumber(bigAdd(this.#big, other.#big)); }
-  mul(other) { return new BigNumber(bigMul(this.#big, other.#big)); }
+  add(other) {
+    return new BigNumber(bigAdd(this.#big, other.#big));
+  }
+  mul(other) {
+    return new BigNumber(bigMul(this.#big, other.#big));
+  }
 
   toString() {
     const text = bigToString(this.#big);
-    if (text === null) throw new Error('bigsum: out of memory');
+    if (text === null) throw new Error("bigsum: out of memory");
     try {
       return koffi.decode.string(text);
     } finally {
@@ -65,7 +73,7 @@ class BigNumber {
 }
 
 let status = 0;
-let out = '';
+let out = "";
 let sum = new BigNumber(bigFromU64(0));
 let product = new BigNumber(bigFromU64(1));
 try {
@@ -85,12 +93,14 @@ try {
     } catch (error) {
       if (!(error instanceof ParseError)) throw error;
       process.stderr.write(
-        `bigsum: line ${number}, column ${error.offset + 1}: ${error.message}\n`);
+        `bigsum: line ${number}, column ${error.offset + 1}: ${error.message}\n`,
+      );
       status = 1;
       continue;
     }
     // Each operation makes a new Big, so the old ones are freed once the new are made.
-    const newSum = sum.add(value), newProduct = product.mul(value);
+    const newSum = sum.add(value),
+      newProduct = product.mul(value);
     sum.free();
     product.free();
     value.free();

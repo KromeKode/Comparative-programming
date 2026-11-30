@@ -16,30 +16,33 @@ val libc = linker.defaultLookup()
 // struct tm, as glibc and macOS lay it out: nine ints, then two fields that POSIX
 // doesn't name but both have, after 4 bytes of padding that put the long at a multiple
 // of 8. gmtime_r writes all of it, so it must all be here.
-val TM = MemoryLayout.structLayout(
-    JAVA_INT.withName("tm_sec"),
-    JAVA_INT.withName("tm_min"),
-    JAVA_INT.withName("tm_hour"),
-    JAVA_INT.withName("tm_mday"),
-    JAVA_INT.withName("tm_mon"),
-    JAVA_INT.withName("tm_year"),
-    JAVA_INT.withName("tm_wday"),
-    JAVA_INT.withName("tm_yday"),
-    JAVA_INT.withName("tm_isdst"),
-    MemoryLayout.paddingLayout(4),
-    JAVA_LONG.withName("tm_gmtoff"),
-    ADDRESS.withName("tm_zone"),
-)
+val TM =
+    MemoryLayout.structLayout(
+        JAVA_INT.withName("tm_sec"),
+        JAVA_INT.withName("tm_min"),
+        JAVA_INT.withName("tm_hour"),
+        JAVA_INT.withName("tm_mday"),
+        JAVA_INT.withName("tm_mon"),
+        JAVA_INT.withName("tm_year"),
+        JAVA_INT.withName("tm_wday"),
+        JAVA_INT.withName("tm_yday"),
+        JAVA_INT.withName("tm_isdst"),
+        MemoryLayout.paddingLayout(4),
+        JAVA_LONG.withName("tm_gmtoff"),
+        ADDRESS.withName("tm_zone"),
+    )
 
 // time_t is 64 bits on 64-bit Linux and macOS.
-val gmtimeR = linker.downcallHandle(
-    libc.find("gmtime_r").orElseThrow(),
-    FunctionDescriptor.of(ADDRESS, ADDRESS, ADDRESS),
-)
-val strftime = linker.downcallHandle(
-    libc.find("strftime").orElseThrow(),
-    FunctionDescriptor.of(JAVA_LONG, ADDRESS, JAVA_LONG, ADDRESS, ADDRESS),
-)
+val gmtimeR =
+    linker.downcallHandle(
+        libc.find("gmtime_r").orElseThrow(),
+        FunctionDescriptor.of(ADDRESS, ADDRESS, ADDRESS),
+    )
+val strftime =
+    linker.downcallHandle(
+        libc.find("strftime").orElseThrow(),
+        FunctionDescriptor.of(JAVA_LONG, ADDRESS, JAVA_LONG, ADDRESS, ADDRESS),
+    )
 
 class Problem(message: String) : Exception(message)
 
@@ -55,7 +58,8 @@ fun formatTime(line: ByteArray): ByteArray {
         val time = arena.allocate(JAVA_LONG)
         time.set(JAVA_LONG, 0, seconds)
         val tm = arena.allocate(TM)
-        if (gmtimeR.invoke(time, tm) as MemorySegment == MemorySegment.NULL) throw Problem("out of range")
+        if (gmtimeR.invoke(time, tm) as MemorySegment == MemorySegment.NULL)
+            throw Problem("out of range")
         // strftime returns 0 both when the result doesn't fit and when it's empty, so the
         // format gets an "x" in front, which makes it never empty, and the result loses it.
         val format = line.copyOfRange(space + 1, line.size)
@@ -80,7 +84,8 @@ fun main() {
     var start = 0
     var number = 0
     while (start < input.size) {
-        val end = (start until input.size).firstOrNull { input[it] == '\n'.code.toByte() } ?: input.size
+        val end =
+            (start until input.size).firstOrNull { input[it] == '\n'.code.toByte() } ?: input.size
         number++
         var line = input.copyOfRange(start, end)
         start = end + 1
