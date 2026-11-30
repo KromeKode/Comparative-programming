@@ -1,0 +1,8 @@
+{
+  "name": "sortnums",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "koffi": "^3.3.8"
+  }
+}
