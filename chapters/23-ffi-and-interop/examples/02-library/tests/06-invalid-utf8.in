@@ -1,0 +1,8 @@
+ok line
+lone € continuation
+overlong À€
+surrogate í €
+too big õ€€€
+cut short â‚
+latin-1 café
+still ok
