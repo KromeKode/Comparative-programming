@@ -132,9 +132,8 @@ Future<void> main() async {
   // The names as latin1 strings, one character to each byte, so that any bytes can be
   // a key.
   final values = <String, Uint8List>{};
-  var at = 0,
-      lines = 0,
-      status = 0; // lines: the number of lines before the template
+  var at = 0, status = 0;
+  var lines = 0; // the number of lines before the template
   while (at < bytes.length) {
     var end = bytes.indexOf(0x0a, at);
     if (end == -1) end = bytes.length;
