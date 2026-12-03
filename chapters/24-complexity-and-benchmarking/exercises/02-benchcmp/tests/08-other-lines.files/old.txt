@@ -1,0 +1,12 @@
+goos: linux
+goarch: amd64
+pkg: example.com/words
+BenchmarkCount
+BenchmarkCount-8   	  12345	     95310 ns/op
+    words_test.go:12: counted 1000 words
+--- BENCH: BenchmarkCount-8
+BenchmarkCount-8 12345 96020 ns/op
+  BenchmarkCount-8		12345		94870 ns/op  	
+benchmarkCount-8 12345 1 ns/op
+PASS
+ok  	example.com/words	12.345s

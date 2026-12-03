@@ -1,0 +1,4 @@
+BenchmarkCount-8              	     10951	         91310 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10867	         92020 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     11004	         90870 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10909	         91660 ns/op	      64 B/op	       1 allocs/op

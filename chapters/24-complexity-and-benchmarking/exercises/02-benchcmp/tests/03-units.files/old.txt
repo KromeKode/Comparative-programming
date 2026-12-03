@@ -1,0 +1,42 @@
+goos: linux
+goarch: amd64
+pkg: example.com/words
+cpu: AMD EPYC 7B13
+BenchmarkTiny-8               	1000000000	        0.2514 ns/op	      64 B/op	       1 allocs/op
+BenchmarkTiny-8               	1000000000	        0.2531 ns/op	      64 B/op	       1 allocs/op
+BenchmarkTiny-8               	1000000000	        0.2509 ns/op	      64 B/op	       1 allocs/op
+BenchmarkTinier-8             	1000000000	       0.04217 ns/op	      64 B/op	       1 allocs/op
+BenchmarkTinier-8             	1000000000	       0.04198 ns/op	      64 B/op	       1 allocs/op
+BenchmarkTinier-8             	1000000000	       0.04233 ns/op	      64 B/op	       1 allocs/op
+BenchmarkAlmostOne-8          	1000000000	        0.9997 ns/op	      64 B/op	       1 allocs/op
+BenchmarkAlmostOne-8          	1000000000	        0.9998 ns/op	      64 B/op	       1 allocs/op
+BenchmarkAlmostOne-8          	1000000000	        0.9996 ns/op	      64 B/op	       1 allocs/op
+BenchmarkNano-8               	 138638569	         7.213 ns/op	      64 B/op	       1 allocs/op
+BenchmarkNano-8               	 138927479	         7.198 ns/op	      64 B/op	       1 allocs/op
+BenchmarkNano-8               	 138102472	         7.241 ns/op	      64 B/op	       1 allocs/op
+BenchmarkAlmostMicro-8        	   1000300	         999.7 ns/op	      64 B/op	       1 allocs/op
+BenchmarkAlmostMicro-8        	   1000200	         999.8 ns/op	      64 B/op	       1 allocs/op
+BenchmarkAlmostMicro-8        	   1000400	         999.6 ns/op	      64 B/op	       1 allocs/op
+BenchmarkMicro-8              	     81004	         12345 ns/op	      64 B/op	       1 allocs/op
+BenchmarkMicro-8              	     80638	         12401 ns/op	      64 B/op	       1 allocs/op
+BenchmarkMicro-8              	     81314	         12298 ns/op	      64 B/op	       1 allocs/op
+BenchmarkAlmostMilli-8        	      1000	        999721 ns/op	      64 B/op	       1 allocs/op
+BenchmarkAlmostMilli-8        	      1000	        999812 ns/op	      64 B/op	       1 allocs/op
+BenchmarkAlmostMilli-8        	      1000	        999688 ns/op	      64 B/op	       1 allocs/op
+BenchmarkMilli-8              	       219	       4561234 ns/op	      64 B/op	       1 allocs/op
+BenchmarkMilli-8              	       217	       4598120 ns/op	      64 B/op	       1 allocs/op
+BenchmarkMilli-8              	       219	       4549871 ns/op	      64 B/op	       1 allocs/op
+BenchmarkAlmostSecond-8       	         1	     999821345 ns/op	      64 B/op	       1 allocs/op
+BenchmarkAlmostSecond-8       	         1	     999873412 ns/op	      64 B/op	       1 allocs/op
+BenchmarkAlmostSecond-8       	         1	     999800124 ns/op	      64 B/op	       1 allocs/op
+BenchmarkSecond-8             	         1	    2345678901 ns/op	      64 B/op	       1 allocs/op
+BenchmarkSecond-8             	         1	    2398123456 ns/op	      64 B/op	       1 allocs/op
+BenchmarkSecond-8             	         1	    2311234567 ns/op	      64 B/op	       1 allocs/op
+BenchmarkMinutes-8            	         1	  123456789012 ns/op	      64 B/op	       1 allocs/op
+BenchmarkMinutes-8            	         1	  124012345678 ns/op	      64 B/op	       1 allocs/op
+BenchmarkMinutes-8            	         1	  122987654321 ns/op	      64 B/op	       1 allocs/op
+BenchmarkHours-8              	         1	 4012345678901 ns/op	      64 B/op	       1 allocs/op
+BenchmarkHours-8              	         1	 4023456789012 ns/op	      64 B/op	       1 allocs/op
+BenchmarkHours-8              	         1	 4001234567890 ns/op	      64 B/op	       1 allocs/op
+PASS
+ok  	example.com/words	12.345s

@@ -1,0 +1,3 @@
+BenchmarkCount-8 12345 81234 ns/op 64 B/op 1 allocs/op 12.5 MB/s
+BenchmarkCount-8 12345 80911 ns/op
+BenchmarkCount-8 12345 80376 ns/op

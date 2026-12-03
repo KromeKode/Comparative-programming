@@ -1,0 +1,5 @@
+name     old time/op  new time/op  delta
+Count-8  95.7µs ± 2%  61.2µs ± 2%  -36.02%  (p=0.008 n=5+5)
+Split-8  1.24µs ± 1%  1.25µs ± 1%  ~        (p=0.730 n=5+5)
+Join-8   389ns ± 2%   -
+Sort-8   -            4.57ms ± 1%

@@ -1,0 +1,21 @@
+goos: linux
+goarch: amd64
+pkg: example.com/words
+cpu: AMD EPYC 7B13
+BenchmarkCount-8              	     10492	         95310 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10414	         96020 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10540	         94870 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10453	         95660 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10298	         97100 ns/op	      64 B/op	       1 allocs/op
+BenchmarkSplit-8              	    810372	          1234 ns/op	      64 B/op	       1 allocs/op
+BenchmarkSplit-8              	    799360	          1251 ns/op	      64 B/op	       1 allocs/op
+BenchmarkSplit-8              	    806451	          1240 ns/op	      64 B/op	       1 allocs/op
+BenchmarkSplit-8              	    807754	          1238 ns/op	      64 B/op	       1 allocs/op
+BenchmarkSplit-8              	    801924	          1247 ns/op	      64 B/op	       1 allocs/op
+BenchmarkJoin-8               	   2569373	         389.2 ns/op	      64 B/op	       1 allocs/op
+BenchmarkJoin-8               	   2527805	         395.6 ns/op	      64 B/op	       1 allocs/op
+BenchmarkJoin-8               	   2619858	         381.7 ns/op	      64 B/op	       1 allocs/op
+BenchmarkJoin-8               	   2561475	         390.4 ns/op	      64 B/op	       1 allocs/op
+BenchmarkJoin-8               	   2571355	         388.9 ns/op	      64 B/op	       1 allocs/op
+PASS
+ok  	example.com/words	12.345s
