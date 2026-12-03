@@ -1,0 +1,4 @@
+name=Ada
+
+Dear {{name}},
+Welcome to {{ city }}.

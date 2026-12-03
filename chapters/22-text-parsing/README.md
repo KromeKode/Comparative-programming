@@ -5100,4 +5100,4 @@ the caret at the `/`, which needs each node to keep where it starts and ends.
 ---
 
 Previous: [Chapter 21: Files, JSON, and the CLI](../21-files-json-and-the-cli/) ·
-Next: Chapter 23: FFI and interop (coming soon)
+Next: [Chapter 23: FFI and interop](../23-ffi-and-interop/)

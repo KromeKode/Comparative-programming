@@ -1,0 +1,11 @@
+ok 1 1 1
+missing 1 1
+too many 1 1 1
+neg -1 1 1
+zero 1 1 0
+big 1000000000 1 1
+long 1 1 10000
+plus +1 1 1
+spaces  1 1 1
+trailing 1 1 1 
+fine 2 1 2

@@ -1,0 +1,8 @@
+name=Ada
+book=Notes on the Analytical Engine
+due=Friday
+
+Dear {{name}},
+
+The book you asked for, {{book}}, is waiting for you at the desk.
+Please collect it by {{due}}.

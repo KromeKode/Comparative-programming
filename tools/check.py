@@ -22,6 +22,13 @@ language's test runner, and each NAME.in describes a version of the code to
 run them on: the code as given, or the code with one bug put in, as edits to
 its files. NAME.out says whether the tests should pass or fail on it.
 
+From chapter 23, a program can come with a C library for it to call, in a lib
+folder next to its tests folder: a header, NAME.h, and the .c files. The checker
+builds it first, into a shared library, libNAME.so (libNAME.dylib on macOS), and
+every build and run then finds it the way C's tools do: the header through CPATH,
+the library through LIBRARY_PATH when linking and LD_LIBRARY_PATH (on macOS,
+DYLD_LIBRARY_PATH) when running.
+
 Examples:
     python3 tools/check.py --doctor            # which toolchains are installed?
     python3 tools/check.py 01                  # check your chapter 1 exercises
@@ -80,15 +87,18 @@ class Language:
 # source file in the folder and below it (one argument each), {dir} = the language
 # folder, {out} = a temporary build folder, {tests} = the folder of test cases,
 # {folder} = examples, exercises, or solutions, {testfiles} = a test suite's test
-# files (one argument each). A program runs in a working folder of its own, so its
-# run command finds it through {src}, {dir}, or {out}.
+# files (one argument each), {libs} = -lNAME for the program's C library, if it has one
+# (from chapter 23). A program runs in a working folder of its own, so its run command
+# finds it through {src}, {dir}, or {out}.
 CMAKE = Project(
     "CMakeLists.txt", ["cmake"],
     build=[["cmake", "-S", ".", "-B", "{out}", "-DCMAKE_BUILD_TYPE=Release"],
            ["cmake", "--build", "{out}"]],
     run=["{out}/main"],
 )
-NPM_INSTALL = ["npm", "ci", "--offline", "--no-audit", "--no-fund", "--silent"]
+# --prefer-offline uses npm's cache, and downloads only what isn't there, such as
+# chapter 23's koffi.
+NPM_INSTALL = ["npm", "ci", "--prefer-offline", "--no-audit", "--no-fund", "--silent"]
 TSC = str(ROOT / "node_modules" / ".bin" / "tsc")
 # --allowImportingTsExtensions lets one file import another as "./other.ts",
 # which is the path Node needs.
@@ -99,7 +109,7 @@ LANGUAGES: dict[str, Language] = {
     "c": Language(
         "C", "main.c", ["cc"],
         build=[["cc", "-std=c17", "-Wall", "-Wextra", "-Werror", "-O2",
-                "-o", "{out}/main", "{srcs}", "-lm"]],
+                "-o", "{out}/main", "{srcs}", "{libs}", "-lm"]],
         run=["{out}/main"],
         version=["cc", "--version"],
         projects=[CMAKE],
@@ -111,7 +121,7 @@ LANGUAGES: dict[str, Language] = {
     "cpp": Language(
         "C++", "main.cpp", ["c++"],
         build=[["c++", "-std=c++20", "-Wall", "-Wextra", "-Werror", "-O2",
-                "-o", "{out}/main", "{srcs}"]],
+                "-o", "{out}/main", "{srcs}", "{libs}"]],
         run=["{out}/main"],
         version=["c++", "--version"],
         projects=[CMAKE],
@@ -221,9 +231,10 @@ LANGUAGES: dict[str, Language] = {
         "Kotlin", "main.kt", ["kotlinc", "java"],
         build=[["kotlinc", "{srcs}", "-include-runtime", "-Werror", "-d", "{out}/main.jar"]],
         # The JVM encodes stdout using the system locale unless told otherwise, so
-        # on a machine without a UTF-8 locale "Zoë" would print as "Zo?".
+        # on a machine without a UTF-8 locale "Zoë" would print as "Zo?". And it
+        # warns on stderr when a program calls C (chapter 23) unless it's allowed to.
         run=["java", "-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8",
-             "-jar", "{out}/main.jar"],
+             "--enable-native-access=ALL-UNNAMED", "-jar", "{out}/main.jar"],
         version=["kotlinc", "-version"],
         # A Gradle build, whose installDist task writes a script that runs the program.
         projects=[Project(
@@ -286,13 +297,16 @@ def message_lines(text: str) -> list[str]:
 
 
 def fill(args: list[str], src: Path, out: Path, tests: Path,
-         testfiles: list[str] | None = None) -> list[str]:
+         testfiles: list[str] | None = None, libs: list[str] | None = None) -> list[str]:
     names = {"{src}": str(src), "{dir}": str(src.parent), "{out}": str(out),
              "{tests}": str(tests), "{folder}": src.parent.parent.parent.name}
     filled = []
     for arg in args:
         if arg == "{srcs}":
             filled += [str(path) for path in sorted(src.parent.rglob("*" + src.suffix))]
+            continue
+        if arg == "{libs}":
+            filled += [f"-l{name}" for name in libs or []]
             continue
         if arg == "{testfiles}":
             filled += testfiles or []
@@ -351,16 +365,59 @@ def compare_folders(want: Path, got: Path) -> str | None:
     return None
 
 
+@dataclass
+class CLibrary:
+    """A program's C library, from chapter 23: lib/NAME.h and the .c files beside it."""
+    folder: Path
+    name: str
+
+
+def find_library(tests: list[Path]) -> CLibrary | None:
+    folder = tests[0].parent.parent / "lib"
+    headers = sorted(folder.glob("*.h"))
+    return CLibrary(folder, headers[0].stem) if headers else None
+
+
+def build_library(lib: CLibrary, out: Path) -> tuple[dict[str, str], str | None]:
+    """Build the library as a shared library in out/lib, and return the environment
+    that lets C's tools find it, or an error."""
+    built = out / "lib"
+    built.mkdir()
+    mac = sys.platform == "darwin"
+    target = built / f"lib{lib.name}.{'dylib' if mac else 'so'}"
+    shared = ["-dynamiclib", "-install_name", str(target)] if mac else ["-shared", "-fPIC"]
+    proc = subprocess.run(["cc", "-std=c17", "-Wall", "-Wextra", "-Werror", "-O2", *shared,
+                           "-o", str(target), *map(str, sorted(lib.folder.glob("*.c")))],
+                          capture_output=True, text=True, timeout=600)
+    if proc.returncode != 0:
+        return {}, "library: " + first_error(message_lines(proc.stderr))
+    env = dict(os.environ)
+
+    def prepend(name: str, value: str) -> None:
+        env[name] = value + (os.pathsep + env[name] if env.get(name) else "")
+    prepend("CPATH", str(lib.folder))
+    prepend("LIBRARY_PATH", str(built))
+    prepend("DYLD_LIBRARY_PATH" if mac else "LD_LIBRARY_PATH", str(built))
+    return env, None
+
+
 def check_one(key: str, plan: Plan, tests: list[Path]) -> tuple[str, str]:
     """Return (status, detail) for one language's program on all test cases."""
     src = plan.src
     with tempfile.TemporaryDirectory(prefix="check-") as tmp:
         out = Path(tmp)
         folder = tests[0].parent
+        env: dict[str, str] | None = None
+        libs: list[str] = []
+        if lib := find_library(tests):
+            env, wrong = build_library(lib, out)
+            if wrong:
+                return "FAIL", wrong
+            libs = [lib.name]
         for cmd in plan.build:
             # A build tool's first build can download what it needs, so it gets longer.
-            proc = subprocess.run(fill(cmd, src, out, folder), capture_output=True, text=True,
-                                  cwd=src.parent, timeout=600)
+            proc = subprocess.run(fill(cmd, src, out, folder, libs=libs), capture_output=True,
+                                  text=True, cwd=src.parent, timeout=600, env=env)
             if proc.returncode != 0:
                 message = message_lines(proc.stderr) or message_lines(proc.stdout)
                 return "FAIL", "build: " + first_error(message)
@@ -392,7 +449,7 @@ def check_one(key: str, plan: Plan, tests: list[Path]) -> tuple[str, str]:
             try:
                 result = subprocess.run(fill(plan.run, src, out, folder) + extra,
                                         input=case.read_bytes(), capture_output=True,
-                                        cwd=work, timeout=TIMEOUT_SECONDS)
+                                        cwd=work, timeout=TIMEOUT_SECONDS, env=env)
             except subprocess.TimeoutExpired:
                 return "FAIL", f"{case.stem}: timed out after {TIMEOUT_SECONDS}s"
             err = message_lines(result.stderr.decode("utf-8", "replace"))
@@ -614,7 +671,10 @@ def main() -> int:
                     plan = find_plan(lang, program / key)
                     if plan is None:
                         continue
-                    missing = missing_tools(lang, plan.tools)
+                    # A program with a C library needs a C compiler to build it.
+                    needs_cc = (chapter / tests_folder / program.name / "lib").is_dir()
+                    tools = plan.tools + ["cc"] * (needs_cc and "cc" not in plan.tools)
+                    missing = missing_tools(lang, tools)
                     if missing:
                         status, detail = "SKIP", "needs " + ", ".join(missing)
                     elif plan.suite:

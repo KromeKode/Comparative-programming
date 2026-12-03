@@ -1,0 +1,5 @@
+name=Ada
+city=London
+
+Dear {{name}},
+Welcome to {{city}}.

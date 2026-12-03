@@ -68,7 +68,10 @@ out of. Chapter 21, on files, JSON, and the command line, gives each program its
 arguments and files in an empty folder, and checks the files it leaves there and its
 exit status as well as what it prints. Chapter 22, on text parsing, has tests in
 exercise 22.3 that the backtracking regex engines most of the languages come with can't
-finish in those 20 seconds.
+finish in those 20 seconds. Chapter 23, on FFI and interop, has programs that call C
+libraries, which come in a `lib/` folder beside their tests: the checker builds each one
+into a shared library with `cc`, and sets `CPATH`, `LIBRARY_PATH`, and `LD_LIBRARY_PATH`
+(`DYLD_LIBRARY_PATH` on macOS) so that every language can find it by name.
 
 Write your answers in the starter files under `exercises/`. Languages whose toolchain
 is not installed are skipped rather than failed. From chapter 18 on, some examples are
@@ -94,3 +97,4 @@ projects that build with each language's own build tool, such as CMake or Cargo,
 | Debuggers and profilers (chapter 20) | gdb 15, Valgrind 3.22, and each language's own | Optional: the exercises are checked by what they print, and the text shows each tool's output |
 | Libraries for JSON and options (chapter 21) | serde_json 1.0 and clap 4, nlohmann/json 3.12, cJSON 1.7.18, kotlinx.serialization 1.9 and Clikt 5, and `package:args` 2 | Downloaded by each project's build file; Go, Python, JavaScript, and Dart have JSON built in |
 | Regular expressions (chapter 22) | The `regex` crate 1.13 for Rust | Downloaded by Cargo; C uses POSIX `regex.h`, and the other languages have them built in |
+| FFI (chapter 23) | Koffi 3.3 for JavaScript and TypeScript, `package:ffi` 2.2 for Dart, and Java's FFM API, a preview in JDK 21 | Downloaded by npm and `dart pub`; C, C++, Rust, Go, and Python need nothing more, and every language needs `cc` for the chapter's own C libraries |

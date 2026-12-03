@@ -1,0 +1,5 @@
+name=Ada
+this line has no equals sign
+city=London
+
+{{name}}

@@ -1,0 +1,9 @@
+url=https://example.com/?a=b&c=d
+greeting= hi there 
+empty=
+unicode=Zoë 🦊
+
+<{{url}}>
+<{{greeting}}>
+<{{empty}}>
+<{{unicode}}>

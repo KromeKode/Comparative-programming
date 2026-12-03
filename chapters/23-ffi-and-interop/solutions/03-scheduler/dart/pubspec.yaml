@@ -1,0 +1,8 @@
+name: ticker
+publish_to: none
+environment:
+  sdk: ^3.9.0
+dependencies:
+  # dart:ffi, in the SDK, calls C. package:ffi, from the Dart team on pub.dev, adds
+  # malloc and calloc, and converts strings to and from C's.
+  ffi: ^2.1.0
