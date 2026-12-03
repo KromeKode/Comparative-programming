@@ -1,0 +1,5 @@
+n=1000000 m=100000000 w=20000 seed=3
+  repeats: 4799
+  longest run with no repeat: 35833, from 540017 to 575849
+  most common value: 14722535, 3 times
+  different values in a window: 19993 to 20000

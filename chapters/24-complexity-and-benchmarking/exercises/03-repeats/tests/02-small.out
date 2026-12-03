@@ -1,0 +1,60 @@
+n=366 m=50 w=299 seed=392113099
+  repeats: 316
+  longest run with no repeat: 29, from 258 to 286
+  most common value: 30, 14 times
+  different values in a window: 50 to 50
+n=113 m=7 w=25 seed=363727302
+  repeats: 106
+  longest run with no repeat: 6, from 3 to 8
+  most common value: 6, 24 times
+  different values in a window: 6 to 7
+n=345 m=1000 w=47 seed=1515877044
+  repeats: 51
+  longest run with no repeat: 92, from 209 to 300
+  most common value: 138, 3 times
+  different values in a window: 43 to 47
+n=389 m=7 w=362 seed=608535767
+  repeats: 382
+  longest run with no repeat: 7, from 34 to 40
+  most common value: 6, 70 times
+  different values in a window: 7 to 7
+n=372 m=100000 w=7 seed=947851507
+  repeats: 1
+  longest run with no repeat: 197, from 176 to 372
+  most common value: 97390, 2 times
+  different values in a window: 7 to 7
+n=241 m=100000 w=185 seed=2121518311
+  repeats: 0
+  longest run with no repeat: 241, from 1 to 241
+  most common value: 78, 1 time
+  different values in a window: 185 to 185
+n=327 m=2 w=15 seed=1110022436
+  repeats: 325
+  longest run with no repeat: 2, from 1 to 2
+  most common value: 1, 165 times
+  different values in a window: 2 to 2
+n=88 m=50 w=57 seed=1464267285
+  repeats: 48
+  longest run with no repeat: 19, from 60 to 78
+  most common value: 7, 6 times
+  different values in a window: 32 to 38
+n=157 m=50 w=22 seed=1475815282
+  repeats: 109
+  longest run with no repeat: 25, from 108 to 132
+  most common value: 27, 6 times
+  different values in a window: 15 to 22
+n=391 m=10 w=314 seed=338659302
+  repeats: 381
+  longest run with no repeat: 10, from 82 to 91
+  most common value: 6, 51 times
+  different values in a window: 10 to 10
+n=350 m=10 w=157 seed=159979313
+  repeats: 340
+  longest run with no repeat: 9, from 242 to 250
+  most common value: 8, 46 times
+  different values in a window: 10 to 10
+n=279 m=1000 w=188 seed=1418964776
+  repeats: 40
+  longest run with no repeat: 52, from 107 to 158
+  most common value: 801, 3 times
+  different values in a window: 166 to 177
