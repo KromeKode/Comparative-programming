@@ -9,8 +9,8 @@ use std::time::Instant;
 
 const MAX_N: usize = 1_000_000;
 
-/// + takes s by value, so it can append to s's own buffer and hand it back: no copy of
-/// s, unlike + in most languages.
+/// The + operator takes s by value, so it can append to s's own buffer and hand it
+/// back: no copy of s, unlike + in most languages.
 fn by_adding(n: usize) -> String {
     let mut s = String::new();
     for i in 0..n {
