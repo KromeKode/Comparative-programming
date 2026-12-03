@@ -1,0 +1,9 @@
+c++ 1025: 12 growths, 2047 copies (2.00 per item, at most 1024 in one push), 1023 unused
+rust 1025: 10 growths, 2044 copies (1.99 per item, at most 1024 in one push), 1023 unused
+java 11: 2 growths, 10 copies (0.91 per item, at most 10 in one push), 4 unused
+java 16: 3 growths, 25 copies (1.56 per item, at most 15 in one push), 6 unused
+python 5: 2 growths, 4 copies (0.80 per item, at most 4 in one push), 3 unused
+python 9: 3 growths, 12 copies (1.33 per item, at most 8 in one push), 7 unused
+v8 18: 2 growths, 17 copies (0.94 per item, at most 17 in one push), 25 unused
+v8 44: 3 growths, 60 copies (1.36 per item, at most 43 in one push), 38 unused
+add 5 26: 6 growths, 75 copies (2.88 per item, at most 25 in one push), 4 unused

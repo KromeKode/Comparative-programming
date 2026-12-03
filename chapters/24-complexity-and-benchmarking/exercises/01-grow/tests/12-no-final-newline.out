@@ -1,0 +1,2 @@
+rust 100: 6 growths, 124 copies (1.24 per item, at most 64 in one push), 28 unused
+java 100: 7 growths, 202 copies (2.02 per item, at most 73 in one push), 9 unused
