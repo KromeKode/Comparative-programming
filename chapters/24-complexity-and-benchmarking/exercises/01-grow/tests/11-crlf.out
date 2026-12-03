@@ -1,0 +1,2 @@
+c++ 100: 8 growths, 127 copies (1.27 per item, at most 64 in one push), 28 unused
+v8 100: 4 growths, 142 copies (1.42 per item, at most 82 in one push), 40 unused

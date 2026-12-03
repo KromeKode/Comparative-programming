@@ -1,0 +1,30 @@
+goos: linux
+goarch: amd64
+pkg: example.com/words
+cpu: AMD EPYC 7B13
+BenchmarkSum/n=10-8           	 101337657	         9.868 ns/op	      64 B/op	       1 allocs/op
+BenchmarkSum/n=10-8           	 104155817	         9.601 ns/op	      64 B/op	       1 allocs/op
+BenchmarkSum/n=10-8           	 103444708	         9.667 ns/op	      64 B/op	       1 allocs/op
+BenchmarkSum/n=10-8           	 103541105	         9.658 ns/op	      64 B/op	       1 allocs/op
+BenchmarkSum/n=10-8           	 102564102	         9.750 ns/op	      64 B/op	       1 allocs/op
+BenchmarkSum/n=10-8           	 103284445	         9.682 ns/op	      64 B/op	       1 allocs/op
+BenchmarkSum/n=100-8          	  16002560	         62.49 ns/op	      64 B/op	       1 allocs/op
+BenchmarkSum/n=100-8          	  15984654	         62.56 ns/op	      64 B/op	       1 allocs/op
+BenchmarkSum/n=100-8          	  16374652	         61.07 ns/op	      64 B/op	       1 allocs/op
+BenchmarkSum/n=100-8          	  16002560	         62.49 ns/op	      64 B/op	       1 allocs/op
+BenchmarkSum/n=100-8          	  16539861	         60.46 ns/op	      64 B/op	       1 allocs/op
+BenchmarkSum/n=100-8          	  16520733	         60.53 ns/op	      64 B/op	       1 allocs/op
+BenchmarkSum/n=1000-8         	   2300966	         434.6 ns/op	      64 B/op	       1 allocs/op
+BenchmarkSum/n=1000-8         	   2288853	         436.9 ns/op	      64 B/op	       1 allocs/op
+BenchmarkSum/n=1000-8         	   2287282	         437.2 ns/op	      64 B/op	       1 allocs/op
+BenchmarkSum/n=1000-8         	   2271694	         440.2 ns/op	      64 B/op	       1 allocs/op
+BenchmarkSum/n=1000-8         	   2283626	         437.9 ns/op	      64 B/op	       1 allocs/op
+BenchmarkSum/n=1000-8         	   2338087	         427.7 ns/op	      64 B/op	       1 allocs/op
+BenchmarkSum/n=10000-8        	    245098	          4080 ns/op	      64 B/op	       1 allocs/op
+BenchmarkSum/n=10000-8        	    242541	          4123 ns/op	      64 B/op	       1 allocs/op
+BenchmarkSum/n=10000-8        	    254906	          3923 ns/op	      64 B/op	       1 allocs/op
+BenchmarkSum/n=10000-8        	    248756	          4020 ns/op	      64 B/op	       1 allocs/op
+BenchmarkSum/n=10000-8        	    253936	          3938 ns/op	      64 B/op	       1 allocs/op
+BenchmarkSum/n=10000-8        	    254129	          3935 ns/op	      64 B/op	       1 allocs/op
+PASS
+ok  	example.com/words	12.345s

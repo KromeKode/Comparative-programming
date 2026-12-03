@@ -1,0 +1,7 @@
+c++ 1: 1 growth, 0 copies (0.00 per item, at most 0 in one push), 0 unused
+rust 1: 1 growth, 0 copies (0.00 per item, at most 0 in one push), 3 unused
+java 1: 1 growth, 0 copies (0.00 per item, at most 0 in one push), 9 unused
+python 1: 1 growth, 0 copies (0.00 per item, at most 0 in one push), 3 unused
+v8 1: 1 growth, 0 copies (0.00 per item, at most 0 in one push), 16 unused
+add 1 1: 1 growth, 0 copies (0.00 per item, at most 0 in one push), 0 unused
+add 1000000 1: 1 growth, 0 copies (0.00 per item, at most 0 in one push), 999999 unused

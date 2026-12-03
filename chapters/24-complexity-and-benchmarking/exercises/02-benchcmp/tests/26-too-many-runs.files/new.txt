@@ -1,0 +1,27 @@
+goos: linux
+goarch: amd64
+pkg: example.com/words
+cpu: AMD EPYC 7B13
+BenchmarkCount-8              	     10526	         95000 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10526	         95001 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10526	         95002 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10525	         95003 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10525	         95004 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10525	         95005 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10525	         95006 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10525	         95007 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10525	         95008 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10525	         95009 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10525	         95010 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10525	         95011 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10524	         95012 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10524	         95013 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10524	         95014 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10524	         95015 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10524	         95016 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10524	         95017 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10524	         95018 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10524	         95019 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10524	         95020 ns/op	      64 B/op	       1 allocs/op
+PASS
+ok  	example.com/words	12.345s

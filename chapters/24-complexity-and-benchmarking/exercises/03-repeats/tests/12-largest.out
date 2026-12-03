@@ -1,0 +1,5 @@
+n=1000000 m=2147483647 w=1000000 seed=2147483646
+  repeats: 0
+  longest run with no repeat: 1000000, from 1 to 1000000
+  most common value: 221, 1 time
+  different values in a window: 1000000 to 1000000

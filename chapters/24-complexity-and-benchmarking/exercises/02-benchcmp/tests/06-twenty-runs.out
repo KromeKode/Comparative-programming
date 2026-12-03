@@ -1,0 +1,6 @@
+name       old time/op  new time/op  delta
+Twenty0-8  152ns ± 1%   153ns ± 2%   ~       (p=0.441 n=20+20)
+Twenty1-8  1.87µs ± 1%  1.85µs ± 1%  -1.04%  (p=0.001 n=20+20)
+Twenty2-8  24.7ns ± 1%  25.3ns ± 2%  +2.45%  (p=0.000 n=20+20)
+Twenty3-8  9.83ns ± 1%  9.81ns ± 1%  ~       (p=0.947 n=20+20)
+Twenty4-8  61.4µs ± 1%  61.1µs ± 1%  ~       (p=0.355 n=20+20)

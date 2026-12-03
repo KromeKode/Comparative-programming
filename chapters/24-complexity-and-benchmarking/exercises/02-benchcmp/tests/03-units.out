@@ -1,0 +1,13 @@
+name            old time/op    new time/op    delta
+Tiny-8          0.251ns ± 1%   0.251ns ± 1%   ~      (p=1.000 n=3+3)
+Tinier-8        0.0422ns ± 0%  0.0422ns ± 0%  ~      (p=1.000 n=3+3)
+AlmostOne-8     1.00ns ± 0%    1.00ns ± 0%    ~      (p=1.000 n=3+3)
+Nano-8          7.21ns ± 0%    7.21ns ± 0%    ~      (p=1.000 n=3+3)
+AlmostMicro-8   1.00µs ± 0%    1.00µs ± 0%    ~      (p=1.000 n=3+3)
+Micro-8         12.3µs ± 0%    12.3µs ± 0%    ~      (p=1.000 n=3+3)
+AlmostMilli-8   1.00ms ± 0%    1.00ms ± 0%    ~      (p=1.000 n=3+3)
+Milli-8         4.56ms ± 1%    4.56ms ± 1%    ~      (p=1.000 n=3+3)
+AlmostSecond-8  1.00s ± 0%     1.00s ± 0%     ~      (p=1.000 n=3+3)
+Second-8        2.35s ± 2%     2.35s ± 2%     ~      (p=1.000 n=3+3)
+Minutes-8       123s ± 0%      123s ± 0%      ~      (p=1.000 n=3+3)
+Hours-8         4010s ± 0%     4010s ± 0%     ~      (p=1.000 n=3+3)

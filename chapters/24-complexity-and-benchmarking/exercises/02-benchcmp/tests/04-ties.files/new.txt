@@ -1,0 +1,24 @@
+goos: linux
+goarch: amd64
+pkg: example.com/words
+cpu: AMD EPYC 7B13
+BenchmarkAllSame-8            	  10000000	         100.0 ns/op	      64 B/op	       1 allocs/op
+BenchmarkAllSame-8            	  10000000	         100.0 ns/op	      64 B/op	       1 allocs/op
+BenchmarkAllSame-8            	  10000000	         100.0 ns/op	      64 B/op	       1 allocs/op
+BenchmarkAllSame-8            	  10000000	         100.0 ns/op	      64 B/op	       1 allocs/op
+BenchmarkAllSame-8            	  10000000	         100.0 ns/op	      64 B/op	       1 allocs/op
+BenchmarkSomeTies-8           	   4048582	         247.0 ns/op	      64 B/op	       1 allocs/op
+BenchmarkSomeTies-8           	   4032258	         248.0 ns/op	      64 B/op	       1 allocs/op
+BenchmarkSomeTies-8           	   4000000	         250.0 ns/op	      64 B/op	       1 allocs/op
+BenchmarkSomeTies-8           	   4032258	         248.0 ns/op	      64 B/op	       1 allocs/op
+BenchmarkSomeTies-8           	   4048582	         247.0 ns/op	      64 B/op	       1 allocs/op
+BenchmarkSomeTies-8           	   4016064	         249.0 ns/op	      64 B/op	       1 allocs/op
+BenchmarkBoundary-8           	 250000000	           4.0 ns/op	      64 B/op	       1 allocs/op
+BenchmarkBoundary-8           	 333333333	           3.0 ns/op	      64 B/op	       1 allocs/op
+BenchmarkBoundary-8           	 200000000	           5.0 ns/op	      64 B/op	       1 allocs/op
+BenchmarkBoundary-8           	 500000000	           2.0 ns/op	      64 B/op	       1 allocs/op
+BenchmarkBoundary-8           	 250000000	           4.0 ns/op	      64 B/op	       1 allocs/op
+BenchmarkBoundary-8           	 250000000	           4.0 ns/op	      64 B/op	       1 allocs/op
+BenchmarkBoundary-8           	 200000000	           5.0 ns/op	      64 B/op	       1 allocs/op
+PASS
+ok  	example.com/words	12.345s

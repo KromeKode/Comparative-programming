@@ -1,0 +1,2 @@
+n=50: linear 50, binary 5, insertion 666, merge 216
+n=100: linear 100 (x2.00), binary 6 (x1.20), insertion 2796 (x4.20), merge 535 (x2.48)
