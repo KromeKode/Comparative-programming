@@ -1,0 +1,9 @@
+n=2: linear 2, binary 1, insertion 1, merge 1
+n=3: linear 3 (x1.50), binary 2 (x2.00), insertion 2 (x2.00), merge 2 (x2.00)
+n=4: linear 4 (x1.33), binary 2 (x1.00), insertion 3 (x1.50), merge 4 (x2.00)
+n=5: linear 5 (x1.25), binary 2 (x1.00), insertion 4 (x1.33), merge 5 (x1.25)
+n=6: linear 6 (x1.20), binary 2 (x1.00), insertion 8 (x2.00), merge 9 (x1.80)
+n=7: linear 7 (x1.17), binary 3 (x1.50), insertion 12 (x1.50), merge 11 (x1.22)
+n=8: linear 8 (x1.14), binary 3 (x1.00), insertion 17 (x1.42), merge 16 (x1.45)
+n=16: linear 16 (x2.00), binary 4 (x1.33), insertion 64 (x3.76), merge 47 (x2.94)
+n=32: linear 32 (x2.00), binary 5 (x1.25), insertion 221 (x3.45), merge 123 (x2.62)
