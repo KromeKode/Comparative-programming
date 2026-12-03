@@ -138,8 +138,8 @@ j and s down, so that each rank is only chosen once, as in the knapsack problem.
 - **Counting the ways one at a time doesn't scale.** There are 137,846,528,820 ways to
   choose 20 of 40. The table is 21 rows by 1641 columns, and it's updated once for each
   of the 40 ranks, which is about 1.3 million additions. That's the step from
-  exponential to polynomial that section 24.3 is about: one more run on each side makes
-  the ways about 4 times as many, and the table about a fifth larger.
+  exponential to polynomial in section 24.1's table: one more run on each side makes the
+  ways about 4 times as many, and the work about a fifth more.
 - **The median shrugs off a bad run.** A run that a garbage collection or another
   program got in the way of can take 10 times as long. That moves the mean by a lot and
   the median not at all, and the ranks only know that it was the slowest, not by how

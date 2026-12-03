@@ -4247,4 +4247,4 @@ pointer?
 ---
 
 Previous: [Chapter 22: Text parsing](../22-text-parsing/) ·
-Next: Chapter 24: Complexity and benchmarking (coming soon)
+Next: [Chapter 24: Complexity and benchmarking](../24-complexity-and-benchmarking/)

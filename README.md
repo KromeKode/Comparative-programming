@@ -71,7 +71,10 @@ exercise 22.3 that the backtracking regex engines most of the languages come wit
 finish in those 20 seconds. Chapter 23, on FFI and interop, has programs that call C
 libraries, which come in a `lib/` folder beside their tests: the checker builds each one
 into a shared library with `cc`, and sets `CPATH`, `LIBRARY_PATH`, and `LD_LIBRARY_PATH`
-(`DYLD_LIBRARY_PATH` on macOS) so that every language can find it by name.
+(`DYLD_LIBRARY_PATH` on macOS) so that every language can find it by name. Chapter 24,
+on complexity and benchmarking, has examples that print their times on standard error,
+which the checker doesn't compare, since they change from run to run, and exercises
+whose large tests a slow algorithm can't finish in 20 seconds.
 
 Write your answers in the starter files under `exercises/`. Languages whose toolchain
 is not installed are skipped rather than failed. From chapter 18 on, some examples are
@@ -98,3 +101,4 @@ projects that build with each language's own build tool, such as CMake or Cargo,
 | Libraries for JSON and options (chapter 21) | serde_json 1.0 and clap 4, nlohmann/json 3.12, cJSON 1.7.18, kotlinx.serialization 1.9 and Clikt 5, and `package:args` 2 | Downloaded by each project's build file; Go, Python, JavaScript, and Dart have JSON built in |
 | Regular expressions (chapter 22) | The `regex` crate 1.13 for Rust | Downloaded by Cargo; C uses POSIX `regex.h`, and the other languages have them built in |
 | FFI (chapter 23) | Koffi 3.3 for JavaScript and TypeScript, `package:ffi` 2.2 for Dart, and Java's FFM API, a preview in JDK 21 | Downloaded by npm and `dart pub`; C, C++, Rust, Go, and Python need nothing more, and every language needs `cc` for the chapter's own C libraries |
+| Benchmarks (chapter 24) | Go 1.24+ for `b.Loop` in section 24.7's benchmark | The chapter's times were measured on Linux, on 4 cores of an Intel Xeon at 2.1 GHz, with GCC 13.3, Rust 1.97, Go 1.24, CPython 3.13, Node 22, Dart 3.14, and Kotlin 2.4 on JDK 21; yours will differ, and the tests don't check them |
