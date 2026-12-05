@@ -50,7 +50,7 @@ Status: ✅ written · ⬜ planned
 
 | # | Chapter | Status |
 | --- | --- | --- |
-| 24 | Complexity and benchmarking | ⬜ |
+| 24 | [Complexity and benchmarking](chapters/24-complexity-and-benchmarking/) | ✅ |
 | 25 | Arrays, strings, hashing | ⬜ |
 | 26 | Linked lists, stacks, queues | ⬜ |
 | 27 | Trees and heaps | ⬜ |

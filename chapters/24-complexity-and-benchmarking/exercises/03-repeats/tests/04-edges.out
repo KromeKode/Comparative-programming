@@ -1,0 +1,25 @@
+n=1 m=1 w=1 seed=1
+  repeats: 0
+  longest run with no repeat: 1, from 1 to 1
+  most common value: 0, 1 time
+  different values in a window: 1 to 1
+n=10 m=1 w=3 seed=1
+  repeats: 9
+  longest run with no repeat: 1, from 1 to 1
+  most common value: 0, 10 times
+  different values in a window: 1 to 1
+n=10 m=2 w=10 seed=1
+  repeats: 8
+  longest run with no repeat: 2, from 1 to 2
+  most common value: 1, 8 times
+  different values in a window: 2 to 2
+n=30 m=2147483647 w=1 seed=2147483646
+  repeats: 0
+  longest run with no repeat: 30, from 1 to 30
+  most common value: 10555853, 1 time
+  different values in a window: 1 to 1
+n=50 m=3 w=50 seed=48271
+  repeats: 47
+  longest run with no repeat: 3, from 10 to 12
+  most common value: 2, 20 times
+  different values in a window: 3 to 3

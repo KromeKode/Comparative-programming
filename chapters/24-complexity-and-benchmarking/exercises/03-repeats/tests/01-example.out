@@ -1,0 +1,5 @@
+n=20 m=10 w=5 seed=1
+  repeats: 13
+  longest run with no repeat: 5, from 2 to 6
+  most common value: 1, 6 times
+  different values in a window: 2 to 5

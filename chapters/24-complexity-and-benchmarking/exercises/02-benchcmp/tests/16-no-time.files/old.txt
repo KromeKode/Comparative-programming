@@ -1,0 +1,17 @@
+goos: linux
+goarch: amd64
+pkg: example.com/words
+cpu: AMD EPYC 7B13
+BenchmarkCount-8              	     10492	         95310 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10414	         96020 ns/op	      64 B/op	       1 allocs/op
+PASS
+ok  	example.com/words	12.345s
+BenchmarkCount-8 12345 64 B/op 1 allocs/op
+goos: linux
+goarch: amd64
+pkg: example.com/words
+cpu: AMD EPYC 7B13
+BenchmarkCount-8              	     10492	         95310 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10414	         96020 ns/op	      64 B/op	       1 allocs/op
+PASS
+ok  	example.com/words	12.345s

@@ -1,0 +1,2 @@
+name     old time/op  new time/op  delta
+Count-8  95.3µs ± 1%  80.9µs ± 1%  ~      (p=0.100 n=3+3)

@@ -1,0 +1,46 @@
+goos: linux
+goarch: amd64
+pkg: example.com/words
+cpu: AMD EPYC 7B13
+BenchmarkCount-8              	     10526	         95000 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10526	         95001 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10526	         95002 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10525	         95003 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10525	         95004 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10525	         95005 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10525	         95006 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10525	         95007 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10525	         95008 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10525	         95009 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10525	         95010 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10525	         95011 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10524	         95012 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10524	         95013 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10524	         95014 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10524	         95015 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10524	         95016 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10524	         95017 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10524	         95018 ns/op	      64 B/op	       1 allocs/op
+BenchmarkCount-8              	     10524	         95019 ns/op	      64 B/op	       1 allocs/op
+BenchmarkOther-8              	   1000000	          1000 ns/op	      64 B/op	       1 allocs/op
+BenchmarkOther-8              	    999000	          1001 ns/op	      64 B/op	       1 allocs/op
+BenchmarkOther-8              	    998003	          1002 ns/op	      64 B/op	       1 allocs/op
+BenchmarkOther-8              	    997008	          1003 ns/op	      64 B/op	       1 allocs/op
+BenchmarkOther-8              	    996015	          1004 ns/op	      64 B/op	       1 allocs/op
+BenchmarkOther-8              	    995024	          1005 ns/op	      64 B/op	       1 allocs/op
+BenchmarkOther-8              	    994035	          1006 ns/op	      64 B/op	       1 allocs/op
+BenchmarkOther-8              	    993048	          1007 ns/op	      64 B/op	       1 allocs/op
+BenchmarkOther-8              	    992063	          1008 ns/op	      64 B/op	       1 allocs/op
+BenchmarkOther-8              	    991080	          1009 ns/op	      64 B/op	       1 allocs/op
+BenchmarkOther-8              	    990099	          1010 ns/op	      64 B/op	       1 allocs/op
+BenchmarkOther-8              	    989119	          1011 ns/op	      64 B/op	       1 allocs/op
+BenchmarkOther-8              	    988142	          1012 ns/op	      64 B/op	       1 allocs/op
+BenchmarkOther-8              	    987166	          1013 ns/op	      64 B/op	       1 allocs/op
+BenchmarkOther-8              	    986193	          1014 ns/op	      64 B/op	       1 allocs/op
+BenchmarkOther-8              	    985221	          1015 ns/op	      64 B/op	       1 allocs/op
+BenchmarkOther-8              	    984251	          1016 ns/op	      64 B/op	       1 allocs/op
+BenchmarkOther-8              	    983284	          1017 ns/op	      64 B/op	       1 allocs/op
+BenchmarkOther-8              	    982318	          1018 ns/op	      64 B/op	       1 allocs/op
+BenchmarkOther-8              	    981354	          1019 ns/op	      64 B/op	       1 allocs/op
+PASS
+ok  	example.com/words	12.345s

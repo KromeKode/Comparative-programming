@@ -1,0 +1,4 @@
+name         old time/op  new time/op  delta
+Café-8       153ns ± 1%   131ns ± 0%   -13.96%  (p=0.029 n=4+4)
+Größe/äöü-8  98.2ns ± 1%  98.1ns ± 0%  ~        (p=0.886 n=4+4)
+Ascii-8      12.3µs ± 0%  12.4µs ± 0%  ~        (p=0.057 n=4+4)

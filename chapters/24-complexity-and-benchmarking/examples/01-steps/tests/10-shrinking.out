@@ -1,0 +1,2 @@
+n=4000: linear 4000, binary 11, insertion 3937731, merge 42895
+n=1000: linear 1000 (x0.25), binary 9 (x0.82), insertion 248082 (x0.06), merge 8710 (x0.20)

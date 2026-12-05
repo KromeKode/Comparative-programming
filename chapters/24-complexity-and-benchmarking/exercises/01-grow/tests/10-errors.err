@@ -1,0 +1,20 @@
+grow: line 1: expected POLICY N, or add K N
+grow: line 2: expected POLICY N, or add K N
+grow: line 3: expected POLICY N, or add K N
+grow: line 4: expected POLICY N, or add K N
+grow: line 5: unknown policy "go"
+grow: line 6: unknown policy "C++"
+grow: line 7: N must be a whole number from 1 to 1000000
+grow: line 8: N must be a whole number from 1 to 1000000
+grow: line 9: N must be a whole number from 1 to 1000000
+grow: line 10: N must be a whole number from 1 to 1000000
+grow: line 11: N must be a whole number from 1 to 1000000
+grow: line 12: N must be a whole number from 1 to 1000000
+grow: line 13: N must be a whole number from 1 to 1000000
+grow: line 14: K must be a whole number from 1 to 1000000
+grow: line 15: K must be a whole number from 1 to 1000000
+grow: line 16: K must be a whole number from 1 to 1000000
+grow: line 17: N must be a whole number from 1 to 1000000
+grow: line 18: K must be a whole number from 1 to 1000000
+grow: line 19: expected POLICY N, or add K N
+grow: line 20: N must be a whole number from 1 to 1000000

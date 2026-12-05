@@ -1,0 +1,7 @@
+c++ 1000000: 21 growths, 1048575 copies (1.05 per item, at most 524288 in one push), 48576 unused
+rust 1000000: 19 growths, 1048572 copies (1.05 per item, at most 524288 in one push), 48576 unused
+java 1000000: 30 growths, 2430972 copies (2.43 per item, at most 810325 in one push), 215487 unused
+python 1000000: 86 growths, 8445096 copies (8.45 per item, at most 938736 in one push), 56084 unused
+v8 1000000: 26 growths, 2607522 copies (2.61 per item, at most 869461 in one push), 304209 unused
+add 1000 1000000: 1000 growths, 499500000 copies (499.50 per item, at most 999000 in one push), 0 unused
+add 1 1000000: 1000000 growths, 499999500000 copies (499999.50 per item, at most 999999 in one push), 0 unused

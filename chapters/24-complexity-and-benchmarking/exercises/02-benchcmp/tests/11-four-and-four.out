@@ -1,0 +1,3 @@
+name       old time/op  new time/op  delta
+InOrder-8  102ns ± 2%   106ns ± 2%   +3.93%  (p=0.029 n=4+4)
+OneSwap-8  102ns ± 3%   106ns ± 2%   ~       (p=0.057 n=4+4)

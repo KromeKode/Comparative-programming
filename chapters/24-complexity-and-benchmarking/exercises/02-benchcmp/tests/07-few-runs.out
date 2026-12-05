@@ -1,0 +1,4 @@
+name    old time/op  new time/op  delta
+One-8   512ns ± 0%   499ns ± 0%   ~       (p=1.000 n=1+1)
+Two-8   213ns ± 1%   191ns ± 0%   ~       (p=0.333 n=2+2)
+Four-8  81.3ns ± 1%  76.2ns ± 0%  -6.30%  (p=0.029 n=4+4)
