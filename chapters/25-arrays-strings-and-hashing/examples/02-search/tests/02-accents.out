@@ -1,0 +1,6 @@
+pattern: 2 bytes, 1 character
+line 1: at 4, 16
+line 3: at 1, 2, 3
+5 matches on 2 lines
+naive: 38 bytes compared
+Rabin-Karp: 31 windows, 5 hash hits (0 false), 10 bytes compared
