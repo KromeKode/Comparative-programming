@@ -4027,4 +4027,4 @@ the change make a difference that the test can tell from noise?
 ---
 
 Previous: [Chapter 23: FFI and interop](../23-ffi-and-interop/) ·
-Next: Chapter 25: Arrays, strings, hashing (coming soon)
+Next: [Chapter 25: Arrays, strings, hashing](../25-arrays-strings-and-hashing/)

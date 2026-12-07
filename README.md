@@ -74,7 +74,9 @@ into a shared library with `cc`, and sets `CPATH`, `LIBRARY_PATH`, and `LD_LIBRA
 (`DYLD_LIBRARY_PATH` on macOS) so that every language can find it by name. Chapter 24,
 on complexity and benchmarking, has examples that print their times on standard error,
 which the checker doesn't compare, since they change from run to run, and exercises
-whose large tests a slow algorithm can't finish in 20 seconds.
+whose large tests a slow algorithm can't finish in 20 seconds. Chapter 25, on arrays,
+strings, and hashing, has a hash table of your own to build, whose tests print every
+slot, so the table has to probe, delete, and grow by exactly the exercise's rules.
 
 Write your answers in the starter files under `exercises/`. Languages whose toolchain
 is not installed are skipped rather than failed. From chapter 18 on, some examples are
