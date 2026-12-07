@@ -1,0 +1,4 @@
+words: 4, different: 3
+most common: word (2), Word (1), WORD (1)
+FNV-1a: 8 buckets, 1 in use, longest chain 3, 6 steps to find every word
+sum of bytes: 8 buckets, 1 in use, longest chain 3, 6 steps to find every word

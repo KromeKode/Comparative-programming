@@ -16,10 +16,10 @@ class Counts {
 
 fun plural(n: Long, one: String, many: String) = "$n ${if (n == 1L) one else many}"
 
-/** Byte i, from 0 to 255: a Byte is from -128 to 127 in Kotlin, as in Java. */
+// Byte i, from 0 to 255: a Byte is from -128 to 127 in Kotlin, as in Java.
 fun ByteArray.unsigned(i: Int): Long = (this[i].toInt() and 0xFF).toLong()
 
-/** Where pattern starts in text, trying each place from the left. */
+// Where pattern starts in text, trying each place from the left.
 fun naive(text: ByteArray, pattern: ByteArray, counts: Counts): List<Int> {
     val found = mutableListOf<Int>()
     for (i in 0..text.size - pattern.size) {
@@ -34,7 +34,7 @@ fun naive(text: ByteArray, pattern: ByteArray, counts: Counts): List<Int> {
     return found
 }
 
-/** Where pattern starts in text, comparing hashes first. */
+// Where pattern starts in text, comparing hashes first.
 fun rabinKarp(text: ByteArray, pattern: ByteArray, counts: Counts): List<Int> {
     val m = pattern.size
     if (m > text.size) return emptyList()
@@ -72,14 +72,12 @@ fun rabinKarp(text: ByteArray, pattern: ByteArray, counts: Counts): List<Int> {
     return found
 }
 
-/**
- * How many characters the first end bytes hold: a byte that doesn't start with the bits
- * 10 starts one.
- */
+// How many characters the first end bytes hold: a byte that doesn't start with the bits
+// 10 starts one.
 fun characters(bytes: ByteArray, end: Int = bytes.size): Long =
     (0 until end).count { bytes[it].toInt() and 0xC0 != 0x80 }.toLong()
 
-/** The lines of the input, without their \n or \r\n. */
+// The lines of the input, without their \n or \r\n.
 fun lines(input: ByteArray): List<ByteArray> {
     val out = mutableListOf<ByteArray>()
     var start = 0
@@ -93,7 +91,7 @@ fun lines(input: ByteArray): List<ByteArray> {
     return out
 }
 
-/** The index of the first b in this at or after start, or -1. */
+// The index of the first b in this at or after start, or -1.
 fun ByteArray.indexOf(b: Byte, start: Int): Int {
     for (i in start until size) {
         if (this[i] == b) return i

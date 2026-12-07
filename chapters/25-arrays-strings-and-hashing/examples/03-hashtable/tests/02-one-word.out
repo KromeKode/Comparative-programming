@@ -1,0 +1,4 @@
+words: 1, different: 1
+most common: hello (1)
+FNV-1a: 8 buckets, 1 in use, longest chain 1, 1 step to find every word
+sum of bytes: 8 buckets, 1 in use, longest chain 1, 1 step to find every word

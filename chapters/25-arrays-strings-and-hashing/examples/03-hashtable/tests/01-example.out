@@ -1,0 +1,4 @@
+words: 18, different: 14
+most common: the (3), sat (2), on (2), cat (1), mat (1)
+FNV-1a: 16 buckets, 9 in use, longest chain 3, 21 steps to find every word
+sum of bytes: 16 buckets, 7 in use, longest chain 5, 27 steps to find every word

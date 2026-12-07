@@ -9,7 +9,7 @@ const val LIMIT = 1_000_000_000L // the largest a cell can be, either way
 val wholeNumber = Regex("-?[0-9]{1,10}")
 val space = Regex("[ \t\r]+")
 
-/** The whole numbers on a line, or null if a word isn't one from -LIMIT to LIMIT. */
+// The whole numbers on a line, or null if a word isn't one from -LIMIT to LIMIT.
 fun numbers(line: String): List<Long>? {
     val out = mutableListOf<Long>()
     for (word in line.split(space)) {

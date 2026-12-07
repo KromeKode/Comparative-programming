@@ -1,0 +1,4 @@
+words: 30000, different: 1992
+most common: suanrive (3812), loditasu (1702), elrielsu (1170), rimior (927), mimimi (758)
+FNV-1a: 2048 buckets, 1297 in use, longest chain 5, 2943 steps to find every word
+sum of bytes: 2048 buckets, 211 in use, longest chain 37, 17288 steps to find every word
