@@ -1,0 +1,6 @@
+grid: 3 rows, 3 columns
+rows 1 to 3, columns 1 to 3: -8
+rows 1 to 2, columns 1 to 2: -5
+rows 2 to 3, columns 2 to 3: -4
+rows 1 to 3, columns 3 to 3: -9
+rows 3 to 3, columns 1 to 3: -1

@@ -1,0 +1,4 @@
+words: 9, different: 6
+most common: café (3), résumé (2), cafe (1), naïve (1), naive (1)
+FNV-1a: 8 buckets, 6 in use, longest chain 1, 6 steps to find every word
+sum of bytes: 8 buckets, 5 in use, longest chain 2, 7 steps to find every word

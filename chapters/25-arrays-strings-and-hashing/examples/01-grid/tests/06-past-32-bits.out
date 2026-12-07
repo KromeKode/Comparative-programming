@@ -1,0 +1,5 @@
+grid: 25 rows, 40 columns
+rows 1 to 25, columns 1 to 40: 998000000000
+rows 2 to 25, columns 2 to 40: 936000000000
+rows 1 to 1, columns 1 to 1: -1000000000
+rows 1 to 1, columns 1 to 2: 0

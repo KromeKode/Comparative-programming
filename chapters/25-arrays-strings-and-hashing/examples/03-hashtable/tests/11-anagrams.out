@@ -1,0 +1,4 @@
+words: 11, different: 11
+most common: stop (1), pots (1), tops (1), opts (1), post (1)
+FNV-1a: 16 buckets, 7 in use, longest chain 3, 17 steps to find every word
+sum of bytes: 16 buckets, 2 in use, longest chain 6, 36 steps to find every word

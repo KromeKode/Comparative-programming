@@ -1,0 +1,5 @@
+get nothing
+set a 1
+get b
+del b
+stats

@@ -1,0 +1,6 @@
+b is not set
+a = 1
+size 2, capacity 8, tombstones 1, longest probe 1
+2: c = 3
+4: a = 1
+5: (tombstone)

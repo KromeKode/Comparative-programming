@@ -1,0 +1,6 @@
+set w3 1
+set w10 2
+set w18 3
+dump
+stats
+get w18

@@ -1,0 +1,8 @@
+size 1, capacity 8, tombstones 5, longest probe 1
+size 1, capacity 8, tombstones 1, longest probe 1
+size 1, capacity 8, tombstones 2, longest probe 1
+0: keep = 0
+1: (tombstone)
+3: (tombstone)
+5: (tombstone)
+keep = 0

@@ -1,0 +1,11 @@
+set a 1
+set b
+put c 3
+get
+get a b
+stats now
+dump all
+SET a 2
+get a
+del
+stats

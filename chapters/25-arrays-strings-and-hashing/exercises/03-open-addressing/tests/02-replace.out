@@ -1,0 +1,3 @@
+apple = green
+size 1, capacity 8, tombstones 0, longest probe 1
+7: apple = green

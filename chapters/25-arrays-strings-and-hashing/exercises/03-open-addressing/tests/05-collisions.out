@@ -1,0 +1,11 @@
+3: k3 = 1
+4: k10 = 2
+5: k18 = 3
+6: k21 = 4
+7: k29 = 5
+size 5, capacity 8, tombstones 0, longest probe 5
+k3 = 1
+k10 = 2
+k18 = 3
+k21 = 4
+k29 = 5

@@ -1,0 +1,7 @@
+set t5 1
+set t10 2
+set t18 3
+del t10
+set t25 4
+dump
+stats

@@ -1,0 +1,4 @@
+2: (tombstone)
+3: t10 = 22
+t10 = 22
+size 1, capacity 8, tombstones 1, longest probe 2

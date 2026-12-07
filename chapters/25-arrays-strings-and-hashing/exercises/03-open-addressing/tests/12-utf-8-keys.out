@@ -1,0 +1,10 @@
+café = coffee
+😀 = smile
+cafe is not set
+size 6, capacity 8, tombstones 0, longest probe 4
+0: 😀 = smile
+1: café = coffee
+2: 日本 = Japan
+3: naïve = green
+4: é = one
+7: é = two

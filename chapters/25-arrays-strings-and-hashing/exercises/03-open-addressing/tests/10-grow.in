@@ -1,0 +1,11 @@
+set key1 1
+set key2 2
+set key3 3
+set key4 4
+set key5 5
+set key6 6
+stats
+dump
+set key7 7
+stats
+dump

@@ -1,0 +1,7 @@
+set apple red
+set banana yellow
+set cherry dark-red
+get banana
+get apple
+stats
+dump
