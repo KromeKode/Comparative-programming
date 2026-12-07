@@ -1,0 +1,4 @@
+a = 1
+size 1, capacity 8, tombstones 1, longest probe 1
+4: a = 1
+5: (tombstone)

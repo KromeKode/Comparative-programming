@@ -1,0 +1,5 @@
+set apple red
+set apple green
+get apple
+stats
+dump

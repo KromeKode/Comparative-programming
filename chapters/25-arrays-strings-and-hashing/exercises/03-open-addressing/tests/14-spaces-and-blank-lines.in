@@ -1,0 +1,8 @@
+  set	a   1  
+
+set  b		2
+   
+	get a
+get   b 
+ stats	
+dump

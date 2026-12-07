@@ -1,0 +1,6 @@
+banana = yellow
+apple = red
+size 3, capacity 8, tombstones 0, longest probe 2
+0: banana = yellow
+1: cherry = dark-red
+7: apple = red

@@ -1,0 +1,12 @@
+set k3 1
+set k10 2
+set k18 3
+set k21 4
+set k29 5
+dump
+stats
+get k3
+get k10
+get k18
+get k21
+get k29

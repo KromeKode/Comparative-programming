@@ -1,0 +1,15 @@
+size 6, capacity 8, tombstones 0, longest probe 1
+0: key4 = 4
+2: key2 = 2
+3: key5 = 5
+5: key3 = 3
+6: key6 = 6
+7: key1 = 1
+size 7, capacity 16, tombstones 0, longest probe 1
+1: key7 = 7
+7: key1 = 1
+8: key4 = 4
+10: key2 = 2
+11: key5 = 5
+13: key3 = 3
+14: key6 = 6

@@ -1,0 +1,22 @@
+set keep 0
+set temp1 1
+del temp1
+set temp2 2
+del temp2
+set temp3 3
+del temp3
+set temp4 4
+del temp4
+set temp5 5
+del temp5
+stats
+set temp6 6
+del temp6
+stats
+set temp7 7
+del temp7
+stats
+set temp8 8
+del temp8
+dump
+get keep

@@ -1,0 +1,11 @@
+set café coffee
+set naïve green
+set 日本 Japan
+set 😀 smile
+set é one
+set é two
+get café
+get 😀
+get cafe
+stats
+dump
