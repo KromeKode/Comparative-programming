@@ -1,0 +1,6 @@
+grid: 3 rows, 4 columns
+rows 1 to 3, columns 1 to 4: 78
+rows 2 to 3, columns 2 to 3: 34
+rows 1 to 1, columns 1 to 1: 1
+rows 3 to 3, columns 4 to 4: 12
+rows 1 to 2, columns 2 to 3: 18
